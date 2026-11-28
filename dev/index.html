@@ -1,0 +1,1994 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AS Perfumes — Elegance in every spray.</title>
+<meta name="description" content="AS Perfumes — luxury fragrances. Lavender, Office For Men, 9 PM and Fogg Classic eau de parfum. Elegance in every spray.">
+<meta name="theme-color" content="#0B0B0D">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AS Perfumes — Elegance in every spray.">
+<meta property="og:description" content="Luxury fragrances by AS Perfumes. Explore the collection: Lavender, Office For Men, 9 PM, Fogg Classic.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- SITE URL -->
+<link rel="canonical" href="https://amanmemon201129-art.github.io/as-perfumes/dev">
+<meta property="og:url" content="https://amanmemon201129-art.github.io/as-perfumes/dev">
+<meta property="og:image" content="https://amanmemon201129-art.github.io/as-perfumes/dev/assets/bottles/lavender.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0D'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23C9A24B' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E">
+
+<!-- Fonts: Cormorant Garamond (headings) · Jost (body) · Pinyon Script (taglines) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@200;300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   AS PERFUMES — single page scroll-driven site
+   Palette · typography · base
+   ============================================================ */
+:root{
+  --black:#0B0B0D;          /* page black            */
+  --gold:#C9A24B;           /* champagne gold        */
+  --blush:#E8B4C8;          /* blush pink            */
+  --lavender:#8A6BB8;       /* lavender              */
+  --teal:#0F8F86;           /* teal                  */
+  --cream:#FBF3E8;          /* cream                 */
+  --gold-line:rgba(201,162,75,.28);
+  --gold-glow:rgba(201,162,75,.45);
+  --font-head:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Jost','Montserrat',sans-serif;
+  --font-script:'Pinyon Script',cursive;
+  --pad:clamp(20px,5vw,80px);         /* page gutter       */
+  --ease-lux:cubic-bezier(.22,.8,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto}
+html,body{margin:0;padding:0}
+body{
+  background:var(--black);
+  color:var(--cream);
+  font-family:var(--font-body);
+  font-weight:300;
+  letter-spacing:.06em;
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:var(--black)}
+
+/* --- headings & shared type --- */
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:500;line-height:1.06;margin:0;letter-spacing:.01em}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:14px;
+  font-size:.72rem;letter-spacing:.46em;text-transform:uppercase;
+  color:var(--gold);font-weight:400;
+}
+.eyebrow::before,.eyebrow::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow.solo::after{display:none}
+.script{font-family:var(--font-script);font-weight:400;letter-spacing:.02em;color:var(--gold)}
+.section-title{font-size:clamp(2.2rem,5vw,4.4rem)}
+.center{text-align:center}
+.muted{color:rgba(251,243,232,.62)}
+
+/* --- buttons --- */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 38px;border-radius:999px;overflow:hidden;
+  font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;
+  transition:transform .45s var(--ease-lux),box-shadow .45s var(--ease-lux),color .35s,background-color .35s,border-color .35s;
+  will-change:transform;
+}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(120deg,#e7c887,var(--gold) 45%,#a9823a);color:#14100a;box-shadow:0 10px 34px -14px var(--gold-glow)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 44px -14px var(--gold-glow)}
+.btn-ghost{border:1px solid var(--gold-line);color:var(--cream);background:rgba(201,162,75,.05)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+/* ripple created on "Add to Cart" click */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:translate(-50%,-50%) scale(0);pointer-events:none}
+
+/* --- dark marble + film grain (shared) --- */
+.marble{position:relative;background:
+  radial-gradient(1200px 700px at 20% -10%,#15151b 0%,transparent 60%),
+  radial-gradient(1000px 800px at 90% 110%,#121218 0%,transparent 55%),
+  linear-gradient(160deg,#0e0e12,var(--black) 55%,#08080a);
+}
+.marble::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.78 0 0 0 0 0.74 0 0 0 0 0.64 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23n)' opacity='0.16'/%3E%3Cg stroke='%23C9A24B' fill='none' opacity='0.12'%3E%3Cpath d='M-20 120 C 200 180 380 60 820 160' stroke-width='2'/%3E%3Cpath d='M-20 520 C 260 440 520 640 820 520' stroke-width='1.5'/%3E%3Cpath d='M120 -20 C 180 300 60 520 200 820' stroke-width='1.5'/%3E%3C/g%3E%3Cg stroke='%23ffffff' fill='none' opacity='0.05'%3E%3Cpath d='M-20 300 C 300 380 500 220 820 320' stroke-width='1'/%3E%3Cpath d='M600 -20 C 560 260 700 500 620 820' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:800px 800px;
+}
+/* fine film grain over everything */
+.grain{
+  position:fixed;inset:-100px;pointer-events:none;z-index:60;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+  animation:grainShift 6s steps(6) infinite;
+}
+@keyframes grainShift{
+  0%{transform:translate(0,0)}20%{transform:translate(-30px,20px)}40%{transform:translate(25px,-15px)}
+  60%{transform:translate(-15px,-25px)}80%{transform:translate(20px,30px)}100%{transform:translate(0,0)}
+}
+
+/* ============================================================
+   PRELOADER — gold AS monogram draws itself, then curtain lifts
+   ============================================================ */
+#preloader{
+  position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;
+  background:linear-gradient(180deg,#0a0a0c,#0e0e12);
+}
+#preloader .pl-mark{width:clamp(150px,30vw,220px);overflow:visible}
+#preloader .pl-ring{
+  fill:none;stroke:var(--gold);stroke-width:1.6;
+  stroke-dasharray:640;stroke-dashoffset:640;
+}
+#preloader .pl-as{
+  font-family:var(--font-head);font-size:78px;font-weight:600;letter-spacing:.02em;
+  fill:url(#goldGrad);stroke:var(--gold);stroke-width:.7;
+  stroke-dasharray:900;stroke-dashoffset:900;
+}
+#preloader .pl-sub{
+  font-family:var(--font-body);font-size:13px;font-weight:300;letter-spacing:.62em;
+  fill:var(--cream);opacity:0;text-transform:uppercase;
+}
+#preloader .pl-tag{font-family:var(--font-script);font-size:22px;color:var(--gold);opacity:0}
+#preloader .pl-bar{width:170px;height:1px;background:rgba(201,162,75,.2);overflow:hidden}
+#preloader .pl-bar i{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+
+/* ============================================================
+   CUSTOM CURSOR — gold dot + trailing ring (desktop only)
+   ============================================================ */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:99;border-radius:50%;opacity:0}
+.cursor-dot{width:7px;height:7px;background:var(--gold);margin:-3.5px 0 0 -3.5px}
+.cursor-ring{width:38px;height:38px;border:1px solid rgba(201,162,75,.75);margin:-19px 0 0 -19px;transition:width .35s,height .35s,margin .35s,border-color .35s,background-color .35s}
+html.cursor-hot .cursor-ring{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(201,162,75,.1);border-color:var(--gold)}
+html.cursor-hot .cursor-dot{transform:scale(.4)}
+html.has-cursor,html.has-cursor a,html.has-cursor button,html.has-cursor .card{cursor:none}
+
+/* ============================================================
+   NAVBAR — sticky, blurs on scroll, mobile menu
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px var(--pad);
+  transition:background-color .5s,backdrop-filter .5s,padding .5s,border-color .5s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  padding:12px var(--pad);
+  background:rgba(11,11,13,.72);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom-color:rgba(201,162,75,.16);
+}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo svg{width:44px;height:44px}
+.nav-logo .nl-text{display:flex;flex-direction:column;line-height:1}
+.nav-logo .nl-name{font-family:var(--font-head);font-size:1.35rem;letter-spacing:.14em;color:var(--cream)}
+.nav-logo .nl-sub{font-size:.56rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;margin-top:4px}
+.nav-links{display:flex;align-items:center;gap:clamp(18px,2.4vw,38px);list-style:none;margin:0;padding:0}
+.nav-links a{
+  font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(251,243,232,.78);
+  position:relative;padding:6px 0;transition:color .3s;
+}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease-lux)}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.nav .btn{padding:11px 26px;font-size:.68rem}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--gold-line);
+  display:grid;place-items:center;transition:border-color .3s,background-color .3s,transform .3s;
+}
+.icon-btn:hover{border-color:var(--gold);background:rgba(201,162,75,.08);transform:translateY(-2px)}
+.icon-btn svg{width:17px;height:17px;fill:none;stroke:var(--gold);stroke-width:1.6}
+/* hamburger */
+.hamburger{display:none;width:44px;height:44px;border:1px solid var(--gold-line);border-radius:50%;position:relative}
+.hamburger span{position:absolute;left:13px;width:18px;height:1.5px;background:var(--gold);transition:transform .4s var(--ease-lux),opacity .3s}
+.hamburger span:nth-child(1){top:18px}
+.hamburger span:nth-child(2){top:24px}
+body.menu-open .hamburger span:nth-child(1){transform:translateY(3px) rotate(45deg)}
+body.menu-open .hamburger span:nth-child(2){transform:translateY(-3px) rotate(-45deg)}
+/* mobile drawer */
+.mobile-menu{
+  position:fixed;inset:0;z-index:45;background:rgba(8,8,10,.97);
+  backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;
+}
+body.menu-open .mobile-menu{opacity:1;visibility:visible}
+.mobile-menu a{
+  font-family:var(--font-head);font-size:clamp(2rem,8vw,3rem);color:var(--cream);
+  padding:8px 0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s,color .3s;
+}
+.mobile-menu a:hover{color:var(--gold)}
+body.menu-open .mobile-menu a{opacity:1;transform:none}
+body.menu-open .mobile-menu a:nth-child(1){transition-delay:.12s}
+body.menu-open .mobile-menu a:nth-child(2){transition-delay:.18s}
+body.menu-open .mobile-menu a:nth-child(3){transition-delay:.24s}
+body.menu-open .mobile-menu a:nth-child(4){transition-delay:.3s}
+body.menu-open .mobile-menu a:nth-child(5){transition-delay:.36s}
+body.menu-open .mobile-menu a:nth-child(6){transition-delay:.42s}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:clamp(92px,12vh,120px) var(--pad) clamp(52px,7vh,74px);overflow:hidden;
+}
+/* drifting gold bokeh */
+.bokeh{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bokeh i{
+  position:absolute;border-radius:50%;display:block;
+  background:radial-gradient(circle at 35% 35%,rgba(255,235,190,.9),rgba(201,162,75,.35) 45%,rgba(201,162,75,0) 72%);
+  filter:blur(1px);opacity:.35;will-change:transform,opacity;
+}
+.hero-glow{
+  position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
+  width:min(78vw,760px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(201,162,75,.22),rgba(138,107,184,.12) 45%,transparent 70%);
+  filter:blur(8px);
+}
+.hero-bottle{
+  position:relative;z-index:2;height:clamp(230px,34svh,400px);width:auto;
+  filter:drop-shadow(0 40px 60px rgba(0,0,0,.65)) drop-shadow(0 0 44px rgba(201,162,75,.28));
+  will-change:transform;
+}
+.hero-inner{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,1.8vh,22px);max-width:1200px}
+.hero h1{
+  font-size:clamp(2.1rem,5.4vw,5rem);font-weight:500;text-transform:uppercase;
+  letter-spacing:.06em;margin:0;
+}
+.hero h1 .word{display:inline-block;white-space:nowrap;margin:0 .14em}
+.hero h1 .char{display:inline-block;will-change:transform,opacity}
+.hero h1 .accent{color:transparent;background:linear-gradient(115deg,#f6e3b4,var(--gold) 45%,#8f6c2c);-webkit-background-clip:text;background-clip:text}
+.hero-tag{font-family:var(--font-script);font-size:clamp(1.5rem,3vw,2.3rem);color:var(--gold)}
+.hero-sub{max-width:560px;font-size:.95rem;color:rgba(251,243,232,.66);letter-spacing:.14em}
+.hero-cta{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(201,162,75,.8);
+}
+.scroll-cue i{display:block;width:1px;height:56px;background:linear-gradient(180deg,var(--gold),transparent);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff;animation:cueDrop 1.8s var(--ease-lux) infinite}
+@keyframes cueDrop{from{transform:translateY(0)}to{transform:translateY(350%)}}
+
+/* ============================================================
+   EXPLOSION (signature scroll effect)
+   ============================================================ */
+.explode{position:relative;height:100svh;overflow:hidden;background:linear-gradient(180deg,#0b0b0d,#0d0c11 60%,#0b0b0d)}
+.explode-stage{position:absolute;inset:0;display:grid;place-items:center}
+.exp-copy{
+  position:absolute;top:clamp(80px,12vh,130px);left:50%;transform:translateX(-50%);
+  text-align:center;z-index:1;width:min(92vw,700px);
+}
+.exp-copy h2{font-size:clamp(1.9rem,4vw,3.4rem);margin-top:14px}
+.exp-hint{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:5;
+  font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;color:rgba(201,162,75,.75);
+}
+.exp-swirl{position:absolute;inset:0;pointer-events:none}      /* spins during reassembly */
+.exp-items{position:absolute;inset:0;pointer-events:none}       /* scale wrapper (responsive)  */
+.exp-item{
+  position:absolute;left:50%;top:50%;width:clamp(90px,10vw,150px);
+  margin:0;transform:translate(-50%,-50%);opacity:0;will-change:transform,opacity;
+}
+.exp-item img{
+  width:100%;height:auto;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(201,162,75,.18));
+}
+.exp-label{
+  position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;opacity:0;
+}
+.exp-label svg{width:74px;height:12px;overflow:visible}
+.exp-label svg path{fill:none;stroke:rgba(201,162,75,.85);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:130}
+.exp-label em{
+  font-family:var(--font-script);font-style:normal;font-size:clamp(.95rem,1.4vw,1.25rem);
+  color:var(--cream);letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.8);
+}
+.exp-bottle{
+  position:relative;z-index:2;width:clamp(170px,22vw,300px);will-change:transform;
+  filter:drop-shadow(0 44px 54px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(201,162,75,.3));
+}
+.exp-bottle-halo{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:140%;aspect-ratio:1;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle,rgba(201,162,75,.24),transparent 65%);
+}
+
+/* ============================================================
+   COLLECTION — 4 product cards
+   ============================================================ */
+.collection{
+  position:relative;padding:clamp(90px,12vh,140px) var(--pad);
+  background-color:var(--black);transition:background-color .7s var(--ease-lux);
+  overflow:hidden;
+}
+.collection-head{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;margin-bottom:clamp(48px,7vh,84px)}
+.cards{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,30px);
+  max-width:1440px;margin:0 auto;perspective:1400px;
+}
+.card{
+  position:relative;border:1px solid rgba(201,162,75,.16);border-radius:22px;
+  background:linear-gradient(170deg,rgba(24,23,28,.92),rgba(12,12,14,.96));
+  padding:34px 24px 30px;display:flex;flex-direction:column;align-items:center;gap:14px;
+  text-align:center;overflow:hidden;transform-style:preserve-3d;
+  transition:border-color .5s,box-shadow .5s;will-change:transform;
+}
+.card:hover{border-color:rgba(201,162,75,.55);box-shadow:0 40px 70px -40px rgba(0,0,0,.9),0 0 60px -30px var(--tint,var(--gold-glow))}
+.card::before{ /* soft tint wash from product colour */
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s;
+  background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--tint) 26%,transparent),transparent 70%);
+  pointer-events:none;
+}
+.card:hover::before{opacity:1}
+.card-shimmer{ /* gold shimmer sweep on hover (transform-only) */
+  position:absolute;top:-20%;bottom:-20%;width:60%;left:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,240,205,.16) 45%,rgba(255,255,255,.34) 50%,rgba(255,240,205,.16) 55%,transparent);
+  transform:translateX(-140%) skewX(-18deg);transition:transform .9s var(--ease-lux);
+}
+.card:hover .card-shimmer{transform:translateX(330%) skewX(-18deg)}
+.card-media{
+  position:relative;width:100%;height:clamp(210px,24vh,270px);
+  display:grid;place-items:center;overflow:hidden;
+}
+.card-media img{
+  max-height:100%;width:auto;max-width:100%;object-fit:contain;
+  filter:drop-shadow(0 26px 30px rgba(0,0,0,.65));
+  transition:transform .7s var(--ease-lux);will-change:transform;
+}
+.card:hover .card-media img{transform:translateY(-8px) scale(1.04)}
+.card-badge{
+  position:absolute;top:0;right:0;font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:5px 12px;
+  background:rgba(11,11,13,.6);
+}
+.card h3{font-size:clamp(1.5rem,2vw,1.9rem);letter-spacing:.06em}
+.card-notes{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0}
+.card-line{font-family:var(--font-script);font-size:1.15rem;color:rgba(251,243,232,.85);margin:0}
+.card-sizes{display:flex;gap:10px;margin-top:4px}
+.card-sizes button{
+  border:1px solid rgba(201,162,75,.3);border-radius:12px;padding:8px 14px;
+  font-size:.62rem;letter-spacing:.16em;color:rgba(251,243,232,.75);
+  display:flex;flex-direction:column;gap:2px;align-items:center;transition:all .35s;
+}
+.card-sizes button b{font-family:var(--font-head);font-size:1.02rem;color:var(--cream);letter-spacing:.04em}
+.card-sizes button.is-active,.card-sizes button:hover{border-color:var(--gold);background:rgba(201,162,75,.12);color:var(--gold)}
+.btn-add{
+  position:relative;overflow:hidden;margin-top:auto;width:100%;
+  border:1px solid var(--gold);border-radius:999px;padding:13px 10px;
+  font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+  transition:background-color .4s,color .4s,transform .3s;
+}
+.btn-add:hover{background:var(--gold);color:#14100a}
+.btn-add.added{background:linear-gradient(120deg,#e7c887,var(--gold));color:#14100a;border-color:transparent}
+
+/* ============================================================
+   FRAGRANCE PYRAMID (Office For Men)
+   ============================================================ */
+.pyramid{position:relative;padding:clamp(90px,12vh,150px) var(--pad);overflow:hidden}
+.pyramid-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.pyramid-visual{position:relative;display:flex;justify-content:center}
+.pyramid-visual .pv-bottle{
+  width:clamp(200px,24vw,320px);
+  filter:drop-shadow(0 44px 54px rgba(0,0,0,.7)) drop-shadow(0 0 46px rgba(201,162,75,.3));
+  will-change:transform;
+}
+.pyramid-visual .pv-ring{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(120%,460px);aspect-ratio:1;border:1px solid rgba(201,162,75,.22);border-radius:50%;
+}
+.pyramid-visual .pv-ring::after{
+  content:"";position:absolute;inset:14%;border:1px dashed rgba(201,162,75,.16);border-radius:50%;
+}
+.pyramid-copy .section-title{margin:16px 0 10px}
+.pyr-layers{display:flex;flex-direction:column;gap:0;margin-top:38px;position:relative}
+.pyr-layers::before{ /* connecting gold thread (progress driven by JS via --thread) */
+  content:"";position:absolute;left:37px;top:40px;bottom:40px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent);
+  transform:scaleY(var(--thread,0));transform-origin:top;
+}
+.pyr-layer{display:flex;gap:24px;align-items:flex-start;padding:20px 0;position:relative}
+.pyr-icon{
+  position:relative;flex:0 0 74px;height:74px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,rgba(201,162,75,.22),rgba(11,11,13,.9));
+}
+.pyr-icon svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pyr-icon svg.ring circle{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:226;stroke-dashoffset:226;stroke-linecap:round}
+.pyr-icon .glyph{width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:1.5;position:relative;z-index:1}
+.pyr-text h4{font-size:1.5rem;display:flex;align-items:baseline;gap:12px}
+.pyr-text h4 small{font-family:var(--font-body);font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+.pyr-text p{margin:8px 0 0;font-size:.92rem;color:rgba(251,243,232,.62);max-width:44ch}
+
+/* ============================================================
+   WHY AS PERFUMES — badges + gold count-ups
+   ============================================================ */
+.why{position:relative;padding:clamp(90px,12vh,150px) var(--pad);background:linear-gradient(180deg,#0b0b0d,#101014 50%,#0b0b0d)}
+.why-head{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;margin-bottom:clamp(46px,7vh,80px)}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,34px);max-width:1300px;margin:0 auto}
+.badge{
+  border:1px solid rgba(201,162,75,.18);border-radius:20px;padding:38px 24px;text-align:center;
+  background:linear-gradient(180deg,rgba(23,22,27,.75),rgba(12,12,14,.9));
+  transition:border-color .5s,transform .5s var(--ease-lux),box-shadow .5s;
+}
+.badge:hover{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 30px 60px -38px var(--gold-glow)}
+.badge-icon{
+  width:64px;height:64px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--gold-line);background:radial-gradient(circle at 35% 30%,rgba(201,162,75,.2),transparent 70%);
+}
+.badge-icon svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.4}
+.badge-num{font-family:var(--font-head);font-size:clamp(2.4rem,4vw,3.4rem);color:var(--gold);line-height:1;letter-spacing:.02em}
+.badge-num sup{font-size:.45em;margin-left:2px}
+.badge-label{display:block;margin-top:10px;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(251,243,232,.75)}
+.badge p{margin:12px 0 0;font-size:.84rem;color:rgba(251,243,232,.5)}
+
+/* ============================================================
+   9 PM NIGHT MODE
+   ============================================================ */
+.night{
+  position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  background:#0B0B0D;padding:clamp(90px,12vh,140px) var(--pad);
+}
+.night-stars{position:absolute;inset:0;pointer-events:none}
+.night-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfeee9;opacity:.5;box-shadow:0 0 8px rgba(158,238,230,.8)}
+.night-inner{
+  position:relative;z-index:2;max-width:1280px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;
+}
+.night-copy .eyebrow{color:#5fd8cd}
+.night-copy h2{font-size:clamp(2.4rem,6vw,5rem);margin:18px 0 14px}
+.night-copy .script{color:#8fe6dd;font-size:clamp(1.4rem,2.6vw,2rem)}
+.night-copy p{max-width:46ch;color:rgba(251,243,232,.6)}
+.night-bottle-wrap{position:relative;display:flex;justify-content:center;align-items:center}
+.night-bottle{
+  position:relative;z-index:2;width:clamp(210px,26vw,360px);
+  filter:drop-shadow(0 50px 60px rgba(0,0,0,.75)) drop-shadow(0 0 50px rgba(15,143,134,.4));
+  will-change:transform;
+}
+/* spotlight reflection sliding across the bottle */
+.night-spot{
+  position:absolute;z-index:3;top:-12%;bottom:-12%;width:34%;left:-40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.14) 40%,rgba(190,255,247,.4) 50%,rgba(255,255,255,.14) 60%,transparent);
+  filter:blur(6px);mix-blend-mode:screen;transform:skewX(-14deg);
+}
+.night-halo{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:130%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(15,143,134,.3),transparent 65%);pointer-events:none;
+}
+
+/* ============================================================
+   GALLERY — horizontal strip
+   ============================================================ */
+.gallery{position:relative;background:#0b0b0d;overflow:hidden}
+.gallery-head{padding:clamp(80px,11vh,130px) var(--pad) 30px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.gallery-viewport{position:relative;height:100svh;display:flex;align-items:center;overflow:hidden}
+.gallery-track{display:flex;gap:clamp(18px,2.5vw,36px);padding:0 var(--pad);will-change:transform}
+.gal-item{
+  position:relative;flex:0 0 auto;width:clamp(260px,34vw,480px);height:clamp(340px,62vh,620px);
+  border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.18);
+}
+.gal-item img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);will-change:transform;transition:filter .6s}
+.gal-item:hover img{filter:brightness(1.08) saturate(1.1)}
+.gal-item figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:60px 22px 20px;
+  background:linear-gradient(180deg,transparent,rgba(6,6,8,.88));
+  font-family:var(--font-head);font-size:1.3rem;letter-spacing:.06em;
+}
+.gal-item figcaption small{
+  display:block;font-family:var(--font-body);font-size:.6rem;letter-spacing:.36em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:6px;
+}
+/* mobile: native horizontal snap scroll */
+.gallery-viewport.native{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;height:auto;padding-bottom:40px}
+.gallery-viewport.native .gal-item{scroll-snap-align:center;height:clamp(320px,58vh,520px)}
+.gallery-viewport.native .gal-item img{transform:scale(1)}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.voices{position:relative;padding:clamp(90px,12vh,140px) 0;overflow:hidden;background:linear-gradient(180deg,#0b0b0d,#0e0e12,#0b0b0d)}
+.voices-head{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin-bottom:56px;padding:0 var(--pad)}
+.voices-viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.voices-track{display:flex;gap:26px;width:max-content;will-change:transform;padding:0 13px}
+.quote{
+  flex:0 0 auto;width:min(78vw,420px);border:1px solid rgba(201,162,75,.2);border-radius:20px;
+  padding:34px 30px;background:linear-gradient(170deg,rgba(24,23,28,.9),rgba(12,12,14,.95));
+  display:flex;flex-direction:column;gap:16px;
+}
+.quote .stars{color:var(--gold);letter-spacing:.3em;font-size:.95rem}
+.quote blockquote{margin:0;font-family:var(--font-head);font-size:1.25rem;font-style:italic;line-height:1.5;color:rgba(251,243,232,.9)}
+.quote .who{display:flex;align-items:center;gap:12px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.quote .who i{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold-line);display:grid;place-items:center;font-style:normal;font-family:var(--font-head);font-size:1rem;color:var(--cream)}
+
+/* ============================================================
+   FINAL CTA — bottles "plated" on marble
+   ============================================================ */
+.cta{position:relative;padding:clamp(100px,14vh,170px) var(--pad) clamp(80px,10vh,120px);overflow:hidden;text-align:center}
+.cta-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:26px}
+.cta h2{font-size:clamp(2.4rem,6vw,5rem);max-width:16ch}
+.cta .script{font-size:clamp(1.3rem,2.4vw,1.9rem)}
+.cta-plate{
+  position:relative;width:100%;margin-top:26px;
+  display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,54px);
+  padding-bottom:34px;
+}
+.cta-plate::after{ /* the gold "plate" line they settle onto (progress via --plate) */
+  content:"";position:absolute;left:6%;right:6%;bottom:18px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(var(--plate,0));transform-origin:center;
+}
+.cta-bottle{position:relative;width:clamp(90px,13vw,190px);will-change:transform,opacity}
+.cta-bottle img{filter:drop-shadow(0 34px 34px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(201,162,75,.22))}
+.cta-bottle .plate-glow{
+  position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  width:120%;height:26px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(201,162,75,.4),transparent 70%);filter:blur(4px);
+}
+.cta-bottle span{
+  display:block;margin-top:16px;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(251,243,232,.7);
+}
+.cta-social{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.cta-social .btn svg{width:16px;height:16px;fill:currentColor}
+.btn-wa{background:#128C7E;color:#fff}
+.btn-wa:hover{background:#16a891;transform:translateY(-3px);box-shadow:0 16px 40px -16px rgba(18,140,126,.7)}
+.btn-ig{border:1px solid rgba(232,180,200,.5);color:var(--blush)}
+.btn-ig:hover{background:rgba(232,180,200,.12);transform:translateY(-3px)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{position:relative;border-top:1px solid rgba(201,162,75,.16);background:#08080a;padding:clamp(56px,8vh,90px) var(--pad) 34px}
+.footer-grid{
+  max-width:1300px;margin:0 auto;display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:clamp(28px,4vw,60px);
+}
+.footer h5{font-family:var(--font-body);font-weight:400;font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin:0 0 20px}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.footer ul a{font-size:.88rem;color:rgba(251,243,232,.66);transition:color .3s,padding-left .3s}
+.footer ul a:hover{color:var(--gold);padding-left:6px}
+.footer .f-brand p{font-size:.9rem;color:rgba(251,243,232,.6);max-width:34ch}
+.footer .f-logo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.footer .f-logo svg{width:52px;height:52px}
+.footer .f-logo .nl-name{font-family:var(--font-head);font-size:1.5rem;letter-spacing:.14em}
+.footer .f-logo .nl-sub{font-size:.56rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase}
+.footer .f-contact li{font-size:.88rem;color:rgba(251,243,232,.66)}
+.footer .f-contact a:hover{padding-left:0}
+.socials{display:flex;gap:12px;margin-top:20px}
+.socials a{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-line);
+  display:grid;place-items:center;transition:all .35s;
+}
+.socials a:hover{border-color:var(--gold);background:rgba(201,162,75,.12);transform:translateY(-3px)}
+.socials svg{width:16px;height:16px;fill:var(--gold)}
+.footer-base{
+  max-width:1300px;margin:46px auto 0;padding-top:22px;border-top:1px solid rgba(251,243,232,.08);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,243,232,.4);
+}
+
+/* ============================================================
+   FLOATING WHATSAPP
+   ============================================================ */
+.wa-float{
+  position:fixed;right:22px;bottom:22px;z-index:55;width:58px;height:58px;border-radius:50%;
+  background:#25D366;display:grid;place-items:center;
+  box-shadow:0 14px 34px -10px rgba(37,211,102,.65);
+  transition:transform .4s var(--ease-lux);
+}
+.wa-float:hover{transform:translateY(-5px) scale(1.06)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.wa-float::after{
+  content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.7);
+  animation:waPulse 2.4s ease-out infinite;
+}
+@keyframes waPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+
+/* ============================================================
+   REVEAL helpers (JS enhances; content visible without JS)
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(44px)}
+html.no-js .reveal,html.reduced .reveal{opacity:1;transform:none}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1180px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .badges{grid-template-columns:repeat(2,1fr)}
+  .pyramid-inner{grid-template-columns:1fr;gap:50px}
+  .pyramid-visual{order:-1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  /* explosion: pull the ingredient ring closer on mid screens (JS scales travel per breakpoint) */
+}
+@media (max-width:860px){
+  .nav-links,.nav-actions .btn{display:none}
+  .hamburger{display:block}
+  .night-inner{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .night-copy p{margin-inline:auto}
+  .cta-plate{flex-wrap:wrap;justify-content:center}
+  /* explosion: simpler — fewer ingredients (JS shortens travel on narrow screens) */
+  .exp-item:nth-child(n+5){display:none}
+  .exp-copy h2{font-size:clamp(1.6rem,6vw,2.4rem)}
+  .exp-label svg{width:56px}
+  .exp-label em{font-size:.82rem}
+}
+@media (max-width:640px){
+  .cards{grid-template-columns:1fr;max-width:440px}
+  .badges{grid-template-columns:1fr;max-width:400px}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-cta .btn{width:100%;max-width:320px}
+  .hero-bottle{height:clamp(180px,29svh,290px)}
+  .hero-sub{font-size:.85rem}
+  .exp-item{width:clamp(74px,20vw,110px)}
+  .wa-float{width:52px;height:52px;right:16px;bottom:16px}
+}
+
+/* ============================================================
+   CART — in-memory (no local server, no localStorage), checkout via WhatsApp
+   ============================================================ */
+.cart-btn{position:relative;margin-left:2px}
+.cart-count{
+  position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+  background:var(--gold);color:#14100a;font-size:.58rem;font-weight:500;line-height:17px;text-align:center;
+  transform:scale(0);transition:transform .35s var(--ease-lux);pointer-events:none;
+}
+.cart-count.show{transform:scale(1)}
+.cart-overlay{position:fixed;inset:0;z-index:70;background:rgba(4,4,5,.55);backdrop-filter:blur(3px);opacity:0;transition:opacity .4s}
+.cart-overlay.open{opacity:1}
+.cart-drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:75;width:min(420px,92vw);
+  background:linear-gradient(180deg,#121216,#0b0b0d);border-left:1px solid var(--gold-line);
+  display:flex;flex-direction:column;padding:26px 24px;
+  transform:translateX(101%);transition:transform .55s var(--ease-lux);
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.cart-head h3{font-family:var(--font-head);font-size:1.7rem;letter-spacing:.04em}
+.cart-items{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:4px}
+.cart-empty{margin:auto;text-align:center;color:rgba(251,243,232,.5);font-size:.9rem;letter-spacing:.06em}
+.cart-item{display:flex;gap:14px;align-items:center;border:1px solid rgba(201,162,75,.14);border-radius:14px;padding:12px}
+.cart-item .ci-info{flex:1;min-width:0}
+.cart-item .ci-name{font-family:var(--font-head);font-size:1.15rem;line-height:1.15}
+.cart-item .ci-meta{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+.cart-item .ci-price{font-size:.85rem;color:rgba(251,243,232,.8);margin-top:4px}
+.cart-item .ci-qty{display:flex;align-items:center;gap:8px}
+.cart-item .ci-qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold-line);font-size:1rem;line-height:1;color:var(--gold)}
+.cart-item .ci-qty button:hover{background:rgba(201,162,75,.12)}
+.cart-item .ci-qty span{min-width:16px;text-align:center;font-size:.85rem}
+.cart-item .ci-remove{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(251,243,232,.45);margin-left:4px}
+.cart-item .ci-remove:hover{color:#ff8a8a}
+.cart-foot{border-top:1px solid rgba(201,162,75,.16);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.cart-total{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,243,232,.7)}
+.cart-total b{font-family:var(--font-head);font-size:1.5rem;letter-spacing:.02em;color:var(--gold);text-transform:none}
+.cart-foot .btn{width:100%;text-align:center}
+.btn-buy{
+  width:100%;margin-top:8px;border:1px solid rgba(37,211,102,.55);border-radius:999px;padding:12px;
+  font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:#8fe9c0;transition:background-color .4s,color .4s,transform .3s;
+}
+.btn-buy:hover{background:rgba(37,211,102,.12);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.cart-drawer,.cart-count{transition-duration:.001s !important}}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .grain{animation:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<!-- ============================================================
+     PRELOADER — gold AS monogram draws itself, then the curtain lifts
+     ============================================================ -->
+<div id="preloader" aria-hidden="true">
+  <svg class="pl-mark" viewBox="0 0 240 240">
+    <defs>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f7e6bd"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8f6c2c"/>
+      </linearGradient>
+    </defs>
+    <circle class="pl-ring" cx="120" cy="120" r="102"/>
+    <text class="pl-as" x="120" y="146" text-anchor="middle">AS</text>
+    <text class="pl-sub" x="120" y="186" text-anchor="middle">FRAGRANCES</text>
+  </svg>
+  <div class="pl-tag">Elegance in every spray.</div>
+  <div class="pl-bar"><i></i></div>
+</div>
+
+<!-- custom gold cursor (desktop only, injected by JS) -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============================================================
+     NAVBAR — brand name in navbar (blurs on scroll)
+     ============================================================ -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#hero" aria-label="AS Perfumes home">
+    <!-- LOGO: gold "AS" monogram + bottle + floral sprig, subtitle FRAGRANCES (correct spelling).
+         To use your own logo image instead, replace this inline SVG with:
+         <img src="assets/logo/logo.png" alt="AS Perfumes" width="44" height="44"> -->
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="navGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f7e6bd"/><stop offset=".55" stop-color="#C9A24B"/><stop offset="1" stop-color="#8f6c2c"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="url(#navGold)" stroke-width="1.6"/>
+      <circle cx="50" cy="50" r="41" fill="none" stroke="url(#navGold)" stroke-width=".6" opacity=".6"/>
+      <!-- floral sprig -->
+      <g stroke="#C9A24B" stroke-width="1.2" fill="none" opacity=".9">
+        <path d="M26 66 C 30 56 34 50 40 46"/>
+        <path d="M31 58 C 27 55 25 51 25 47 C 29 48 32 52 33 56" fill="#C9A24B" opacity=".7"/>
+        <path d="M35 52 C 33 48 33 44 35 41 C 38 44 38 48 37 51" fill="#C9A24B" opacity=".7"/>
+      </g>
+      <!-- little bottle -->
+      <g stroke="url(#navGold)" stroke-width="1.4" fill="none">
+        <rect x="30" y="66" width="13" height="16" rx="2.5"/>
+        <rect x="33.5" y="61" width="6" height="5" rx="1.2"/>
+      </g>
+      <!-- AS monogram -->
+      <text x="57" y="58" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="34" font-weight="600" fill="url(#navGold)">AS</text>
+      <text x="50" y="90" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.2" letter-spacing="2.4" fill="#C9A24B">FRAGRANCES</text>
+    </svg>
+    <span class="nl-text">
+      <span class="nl-name">AS Perfumes</span>
+      <span class="nl-sub">Fragrances</span>
+    </span>
+  </a>
+
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#craft">The Craft</a></li>
+      <li><a href="#why">Why AS</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#order">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav-actions">
+    <!-- cart (in-memory; checkout via WhatsApp) -->
+    <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart" title="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.6" fill="none"/><circle cx="18" cy="20" r="1.6" fill="none"/><path d="M6 6 5 3H2"/></svg>
+      <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+    </button>
+    <!-- Ambient sound toggle: add your loop at assets/audio/ambient.mp3 -->
+    <button class="icon-btn" id="soundToggle" aria-label="Toggle ambient sound" title="Ambient sound">
+      <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" id="soundWave"/></svg>
+    </button>
+    <a class="btn btn-gold" href="#collection">Shop Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#collection">Collection</a>
+  <a href="#craft">The Craft</a>
+  <a href="#why">Why AS</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#voices">Reviews</a>
+  <a href="#order">Contact</a>
+</div>
+
+<main>
+<!-- ============================================================
+     1 · HERO — dark marble, gold bokeh, floating Lavender bottle
+     ============================================================ -->
+<section class="hero marble" id="hero">
+  <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <!-- IMG: Lavender EDP bottle cut-out (transparent PNG) — replace here -->
+    <img class="hero-bottle" id="heroBottle" src="assets/bottles/lavender.png" alt="AS Perfumes Lavender Eau de Parfum bottle" width="330" height="775" fetchpriority="high">
+
+    <span class="eyebrow">Luxury Fragrances · Est. with love</span>
+    <h1 data-split>Elegance in <span class="accent">every</span> spray</h1>
+    <p class="hero-sub">Four signature eau de parfums, blended for the moments you never want to end — from first light to the ninth hour of the night.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#collection">Explore Collection</a>
+      <!-- SHOP LINK: point this at your store / WhatsApp checkout -->
+      <a class="btn btn-ghost" href="#order">Shop Now</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- ============================================================
+     2 · SCROLL EXPLOSION (signature effect) — pinned + scrubbed
+     bottle lifts → ingredients burst out with hand-drawn labels
+     → they swirl back into the bottle on further scroll
+     ============================================================ -->
+<section class="explode" id="craft">
+  <div class="explode-stage">
+    <div class="exp-copy" id="expCopy">
+      <span class="eyebrow solo">The Craft</span>
+      <h2>Every note, <em class="script" style="font-style:normal">revealed.</em></h2>
+    </div>
+
+    <!-- spinning wrapper used for the reassembly swirl -->
+    <div class="exp-swirl" id="expSwirl">
+      <div class="exp-items" id="expItems">
+
+        <!-- INGREDIENTS: transparent cut-outs (SVG placeholders — swap for your AI-generated WebP/PNG at the same paths) -->
+        <figure class="exp-item" data-x="-360" data-y="-150" data-rot="-18">
+          <!-- IMG: lavender sprig — replace with your AI cut-out -->
+          <img src="assets/ingredients/lavender-sprig.svg" alt="Lavender" loading="lazy">
+          <figcaption class="exp-label"><svg viewBox="0 0 80 12"><path d="M3 8 C 22 2, 44 12, 77 4"/></svg><em>Lavender</em></figcaption>
+        </figure>
+
+        <figure class="exp-item" data-x="350" data-y="-175" data-rot="16">
+          <!-- IMG: pink petals — replace with your AI cut-out -->
+          <img src="assets/ingredients/pink-petals.svg" alt="Rose petals" loading="lazy">
+          <figcaption class="exp-label"><svg viewBox="0 0 80 12"><path d="M3 6 C 26 12, 50 2, 77 8"/></svg><em>Rose Petals</em></figcaption>
+        </figure>
+
+        <figure class="exp-item" data-x="-430" data-y="120" data-rot="-10">
+          <!-- IMG: citrus (bergamot) slice — replace with your AI cut-out -->
+          <img src="assets/ingredients/citrus-slice.svg" alt="Bergamot" loading="lazy">
+          <figcaption class="exp-label"><svg viewBox="0 0 80 12"><path d="M3 7 C 20 1, 48 13, 77 5"/></svg><em>Bergamot</em></figcaption>
+        </figure>
+
+        <figure class="exp-item" data-x="420" data-y="140" data-rot="22">
+          <!-- IMG: wood chips — replace with your AI cut-out -->
+          <img src="assets/ingredients/wood-chips.svg" alt="Sandalwood" loading="lazy">
+          <figcaption class="exp-label"><svg viewBox="0 0 80 12"><path d="M3 5 C 28 11, 48 3, 77 9"/></svg><em>Sandalwood</em></figcaption>
+        </figure>
+
+        <figure class="exp-item" data-x="-170" data-y="260" data-rot="-6">
+          <!-- IMG: amber stone — replace with your AI cut-out -->
+          <img src="assets/ingredients/amber-stone.svg" alt="Amber" loading="lazy">
+          <figcaption class="exp-label"><svg viewBox="0 0 80 12"><path d="M3 8 C 24 2, 46 12, 77 4"/></svg><em>Amber</em></figcaption>
+        </figure>
+
+        <figure class="exp-item" data-x="200" data-y="270" data-rot="12">
+          <!-- IMG: jasmine flower — replace with your AI cut-out -->
+          <img src="assets/ingredients/jasmine-flower.svg" alt="Jasmine" loading="lazy">
+          <figcaption class="exp-label"><svg viewBox="0 0 80 12"><path d="M3 6 C 22 12, 52 2, 77 7"/></svg><em>Jasmine</em></figcaption>
+        </figure>
+
+        <figure class="exp-item" data-x="20" data-y="-300" data-rot="0">
+          <!-- IMG: gold sparkle — replace with your AI cut-out -->
+          <img src="assets/ingredients/gold-sparkle.svg" alt="Gold sparkle" loading="lazy">
+          <figcaption class="exp-label"><svg viewBox="0 0 80 12"><path d="M3 7 C 30 1, 50 13, 77 5"/></svg><em>Gold Light</em></figcaption>
+        </figure>
+
+      </div>
+    </div>
+
+    <div class="exp-bottle-wrap" style="position:relative;display:grid;place-items:center">
+      <span class="exp-bottle-halo" aria-hidden="true"></span>
+      <!-- IMG: Lavender EDP bottle cut-out (transparent PNG) — replace here -->
+      <img class="exp-bottle" id="expBottle" src="assets/bottles/lavender.png" alt="Lavender bottle" loading="lazy">
+    </div>
+
+    <div class="exp-hint" id="expHint">Keep scrolling — watch it come together</div>
+  </div>
+</section>
+<!-- ============================================================
+     3 · COLLECTION — 4 cards, colour shift + 3D tilt + shimmer + ripple
+     ============================================================ -->
+<section class="collection" id="collection" data-wash="#0B0B0D">
+  <div class="collection-head">
+    <span class="eyebrow">The Collection</span>
+    <h2 class="section-title">Four signatures. <span class="script">One house.</span></h2>
+    <p class="muted" style="max-width:56ch">Each eau de parfum is blended in small batches and rested before bottling — so what reaches you is pure character.</p>
+  </div>
+
+  <div class="cards" id="cards">
+    <!-- PRODUCT 1 · Lavender EDP (pink / lavender) -->
+    <article class="card" style="--tint:#E8B4C8" data-tint="#E8B4C8">
+      <span class="card-shimmer" aria-hidden="true"></span>
+      <div class="card-media">
+        <!-- IMG: Lavender EDP bottle cut-out (transparent PNG) — replace here -->
+        <img src="assets/bottles/lavender.png" alt="Lavender EDP" loading="lazy">
+        <span class="card-badge">New</span>
+      </div>
+      <p class="card-notes">Lavender · Floral · Soft Musk</p>
+      <h3>Lavender EDP</h3>
+      <p class="card-line">“Elegance in every spray.”</p>
+      <!-- PRICES (PKR): edit these 30/50 ml prices to your own -->
+      <div class="card-sizes">
+        <button class="is-active" type="button">30 ml <b>PKR 1,800</b></button>
+        <button type="button">50 ml <b>PKR 2,200</b></button>
+      </div>
+      <button class="btn-add" type="button"><span>Add to Cart</span></button>
+      <!-- BUY NOW: skip the cart — opens a WhatsApp order for this item -->
+      <button class="btn-buy" type="button">Buy Now on WhatsApp</button>
+    </article>
+
+    <!-- PRODUCT 2 · Office For Men EDP (gold) -->
+    <article class="card" style="--tint:#C9A24B" data-tint="#C9A24B">
+      <span class="card-shimmer" aria-hidden="true"></span>
+      <div class="card-media">
+        <!-- IMG: Office For Men EDP bottle cut-out (transparent PNG) — replace here -->
+        <img src="assets/bottles/office-for-men.png" alt="Office For Men EDP" loading="lazy">
+        <span class="card-badge">Bestseller</span>
+      </div>
+      <p class="card-notes">Citrus · Woody · Amber</p>
+      <h3>Office For Men EDP</h3>
+      <p class="card-line">“Confidence in every spray.”</p>
+      <!-- PRICES (PKR): edit these 30/50 ml prices to your own -->
+      <div class="card-sizes">
+        <button class="is-active" type="button">30 ml <b>PKR 1,800</b></button>
+        <button type="button">50 ml <b>PKR 2,200</b></button>
+      </div>
+      <button class="btn-add" type="button"><span>Add to Cart</span></button>
+      <!-- BUY NOW: skip the cart — opens a WhatsApp order for this item -->
+      <button class="btn-buy" type="button">Buy Now on WhatsApp</button>
+    </article>
+
+    <!-- PRODUCT 3 · 9 PM EDP (teal) -->
+    <article class="card" style="--tint:#0F8F86" data-tint="#0F8F86">
+      <span class="card-shimmer" aria-hidden="true"></span>
+      <div class="card-media">
+        <!-- IMG: 9 PM EDP bottle cut-out (transparent PNG) — replace here -->
+        <img src="assets/bottles/9pm.png" alt="9 PM EDP" loading="lazy">
+        <span class="card-badge">Night</span>
+      </div>
+      <p class="card-notes">Evening · Bold · Mysterious</p>
+      <h3>9 PM EDP</h3>
+      <p class="card-line">“When the night begins.”</p>
+      <!-- PRICES (PKR): edit these 30/50 ml prices to your own -->
+      <div class="card-sizes">
+        <button class="is-active" type="button">30 ml <b>PKR 1,800</b></button>
+        <button type="button">50 ml <b>PKR 2,200</b></button>
+      </div>
+      <button class="btn-add" type="button"><span>Add to Cart</span></button>
+      <!-- BUY NOW: skip the cart — opens a WhatsApp order for this item -->
+      <button class="btn-buy" type="button">Buy Now on WhatsApp</button>
+    </article>
+
+    <!-- PRODUCT 4 · Fogg Classic EDP (champagne) -->
+    <article class="card" style="--tint:#D9C79A" data-tint="#D9C79A">
+      <span class="card-shimmer" aria-hidden="true"></span>
+      <div class="card-media">
+        <!-- IMG: Fogg Classic EDP bottle cut-out (transparent PNG) — replace here -->
+        <img src="assets/bottles/fogg-classic.png" alt="Fogg Classic EDP" loading="lazy">
+        <span class="card-badge">Classic</span>
+      </div>
+      <p class="card-notes">Timeless · Warm · Refined</p>
+      <h3>Fogg Classic EDP</h3>
+      <p class="card-line">“Timeless scent for every moment.”</p>
+      <!-- PRICES (PKR): edit these 30/50 ml prices to your own -->
+      <div class="card-sizes">
+        <button class="is-active" type="button">30 ml <b>PKR 1,800</b></button>
+        <button type="button">50 ml <b>PKR 2,200</b></button>
+      </div>
+      <button class="btn-add" type="button"><span>Add to Cart</span></button>
+      <!-- BUY NOW: skip the cart — opens a WhatsApp order for this item -->
+      <button class="btn-buy" type="button">Buy Now on WhatsApp</button>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================
+     4 · FRAGRANCE PYRAMID (Office For Men) — Top / Heart / Base
+     ============================================================ -->
+<section class="pyramid marble" id="pyramid">
+  <div class="pyramid-inner">
+    <div class="pyramid-visual">
+      <span class="pv-ring" aria-hidden="true"></span>
+      <!-- IMG: Office For Men EDP bottle cut-out (transparent PNG) — replace here -->
+      <img class="pv-bottle" src="assets/bottles/office-for-men.png" alt="Office For Men EDP bottle" loading="lazy">
+    </div>
+
+    <div class="pyramid-copy">
+      <span class="eyebrow">Fragrance Pyramid</span>
+      <h2 class="section-title">Office For Men, <span class="script">layer by layer.</span></h2>
+      <p class="muted">A structured eau de parfum that opens bright, turns warm at the heart and settles into a confident amber base — built to carry you from the first meeting to the last call.</p>
+
+      <div class="pyr-layers" id="pyrLayers">
+        <!-- TOP NOTE -->
+        <div class="pyr-layer">
+          <div class="pyr-icon">
+            <svg class="ring" viewBox="0 0 74 74"><circle cx="37" cy="37" r="36"/></svg>
+            <!-- citrus glyph -->
+            <svg class="glyph" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 4v24M4 16h24M7.5 7.5l17 17M24.5 7.5l-17 17"/></svg>
+          </div>
+          <div class="pyr-text">
+            <h4>Top <small>Citrus · Fresh</small></h4>
+            <p>Bergamot and juicy citrus spark open the fragrance — bright, clean and impossible to ignore.</p>
+          </div>
+        </div>
+        <!-- HEART NOTE -->
+        <div class="pyr-layer">
+          <div class="pyr-icon">
+            <svg class="ring" viewBox="0 0 74 74"><circle cx="37" cy="37" r="36"/></svg>
+            <!-- wood glyph -->
+            <svg class="glyph" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7.5"/><circle cx="16" cy="16" r="3"/></svg>
+          </div>
+          <div class="pyr-text">
+            <h4>Heart <small>Woody · Spiced</small></h4>
+            <p>Sandalwood and warm spice take over as the citrus settles — the character of the scent.</p>
+          </div>
+        </div>
+        <!-- BASE NOTE -->
+        <div class="pyr-layer">
+          <div class="pyr-icon">
+            <svg class="ring" viewBox="0 0 74 74"><circle cx="37" cy="37" r="36"/></svg>
+            <!-- amber gem glyph -->
+            <svg class="glyph" viewBox="0 0 32 32"><path d="M16 3l11 8-4 15H9L5 11z"/><path d="M5 11h22M16 3l-3 8 3 15 3-15z"/></svg>
+          </div>
+          <div class="pyr-text">
+            <h4>Base <small>Amber · Musk</small></h4>
+            <p>Amber, musk and a trace of vanilla leave a lasting, quietly confident trail for hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5 · WHY AS PERFUMES — badges stagger + gold count-ups
+     ============================================================ -->
+<section class="why" id="why">
+  <div class="why-head">
+    <span class="eyebrow">Why AS Perfumes</span>
+    <h2 class="section-title">Loved for the <span class="script">details.</span></h2>
+  </div>
+
+  <div class="badges" id="badges">
+    <!-- STATS: edit the numbers/data-count below to your own -->
+    <div class="badge">
+      <div class="badge-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+      <span class="badge-num" data-count="12" data-suffix="+">0</span>
+      <span class="badge-label">Long Lasting</span>
+      <p>Long Lasting — a single spray that stays with you from morning to midnight.</p>
+    </div>
+    <div class="badge">
+      <div class="badge-icon"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M8 3l4 6 4-6M12 9v12"/></svg></div>
+      <span class="badge-num" data-count="4.9" data-decimals="1">0</span>
+      <span class="badge-label">Premium Quality</span>
+      <p>Premium Quality — small-batch blending, rested and hand-checked before it ships.</p>
+    </div>
+    <div class="badge">
+      <div class="badge-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.6L21 10l-4.8 4.4L17.5 21 12 17.7 6.5 21l1.3-6.6L3 10l6.4-1.4z"/></svg></div>
+      <span class="badge-num" data-count="10" data-suffix="K+">0</span>
+      <span class="badge-label">Unique Fragrance</span>
+      <p>Unique Fragrance — distinct accords you won't smell on everyone else in the room.</p>
+    </div>
+    <div class="badge">
+      <div class="badge-icon"><svg viewBox="0 0 24 24"><path d="M3 18c3-6 6-9 9-9s6 3 9 9"/><path d="M12 9V3M8 5.5C9.5 4 14 4 15.5 5.5"/><circle cx="12" cy="19" r="1.6"/></svg></div>
+      <span class="badge-num" data-count="100" data-suffix="%">0</span>
+      <span class="badge-label">Classic Elegance</span>
+      <p>Classic Elegance — timeless bottles and scents designed to age gracefully.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6 · 9 PM NIGHT MODE — page darkens, spotlight slides on bottle
+     ============================================================ -->
+<section class="night" id="night">
+  <div class="night-stars" id="nightStars" aria-hidden="true"></div>
+  <div class="night-inner">
+    <div class="night-copy">
+      <span class="eyebrow">AS Perfumes · 9 PM</span>
+      <h2>When the <span class="script" style="color:#8fe6dd">night</span> begins.</h2>
+      <p class="script">bold · mysterious · unforgettable</p>
+      <p>9 PM opens like a door closing behind you — dark, magnetic and a little dangerous. An evening eau de parfum for the plans that start after sunset.</p>
+      <a class="btn btn-ghost" href="#order" style="border-color:rgba(95,216,205,.5);color:#8fe6dd">Discover 9 PM</a>
+    </div>
+    <div class="night-bottle-wrap">
+      <span class="night-halo" aria-hidden="true"></span>
+      <!-- IMG: 9 PM EDP bottle cut-out (transparent PNG) — replace here -->
+      <img class="night-bottle" id="nightBottle" src="assets/bottles/9pm.png" alt="9 PM EDP bottle" loading="lazy">
+      <span class="night-spot" id="nightSpot" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7 · GALLERY — horizontal strip with zoom-on-scroll
+     ============================================================ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-head">
+    <span class="eyebrow">Gallery</span>
+    <h2 class="section-title">Moments, <span class="script">bottled.</span></h2>
+  </div>
+  <div class="gallery-viewport" id="galleryViewport">
+    <div class="gallery-track" id="galleryTrack">
+      <!-- IMG: lifestyle shot — bottle on a book with candle + pampas grass — replace here -->
+      <figure class="gal-item"><img src="assets/gallery/lifestyle-book-candle.webp" alt="AS Perfumes bottle on an open book with a candle and pampas grass" loading="lazy" decoding="async"><figcaption><small>At home</small>Quiet evenings</figcaption></figure>
+      <!-- IMG: lifestyle shot — pink spray bottle — replace here -->
+      <figure class="gal-item"><img src="assets/gallery/lifestyle-pink-spray.webp" alt="AS Perfumes pink fragrance mist" loading="lazy" decoding="async"><figcaption><small>Everyday</small>Soft &amp; pink</figcaption></figure>
+      <!-- IMG: brand poster — Lavender — replace here -->
+      <figure class="gal-item"><img src="assets/gallery/poster-lavender.webp" alt="AS Perfumes Lavender campaign" loading="lazy" decoding="async"><figcaption><small>Campaign</small>Lavender EDP</figcaption></figure>
+      <!-- IMG: brand poster — Office For Men — replace here -->
+      <figure class="gal-item"><img src="assets/gallery/poster-office.webp" alt="AS Perfumes Office For Men campaign" loading="lazy" decoding="async"><figcaption><small>Campaign</small>Office For Men</figcaption></figure>
+      <!-- IMG: lifestyle shot — 9 PM teal bottle — replace here -->
+      <figure class="gal-item"><img src="assets/gallery/photo-9pm.webp" alt="AS Perfumes 9 PM bottle on dark marble" loading="lazy" decoding="async"><figcaption><small>After dark</small>9 PM</figcaption></figure>
+      <!-- IMG: brand poster — Fogg Classic — replace here -->
+      <figure class="gal-item"><img src="assets/gallery/poster-fogg.webp" alt="AS Perfumes Fogg Classic campaign" loading="lazy" decoding="async"><figcaption><small>Campaign</small>Fogg Classic</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8 · TESTIMONIALS — auto-sliding quote cards with stars
+     ============================================================ -->
+<section class="voices" id="voices">
+  <div class="voices-head">
+    <span class="eyebrow">Testimonials</span>
+    <h2 class="section-title">What they <span class="script">say.</span></h2>
+  </div>
+  <div class="voices-viewport">
+    <div class="voices-track" id="voicesTrack">
+      <!-- duplicate set is cloned by JS for a seamless loop -->
+      <div class="quote">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>“I have never received so many compliments. Office For Men lasts from my 9 AM meeting straight to dinner.”</blockquote>
+        <span class="who"><i>B</i>Bilal Ahmed · Lahore</span>
+      </div>
+      <div class="quote">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>“Lavender is soft but never sweet. It has quietly become my everyday signature.”</blockquote>
+        <span class="who"><i>S</i>Sana Javed · Karachi</span>
+      </div>
+      <div class="quote">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>“9 PM is pure mystery in a bottle. My favourite thing to wear after sunset.”</blockquote>
+        <span class="who"><i>U</i>Usman Raza · Islamabad</span>
+      </div>
+      <div class="quote">
+        <span class="stars" aria-label="4.5 out of 5 stars">★★★★★</span>
+        <blockquote>“Fogg Classic smells like timeless luxury at an honest price. Elegant from the first spray.”</blockquote>
+        <span class="who"><i>H</i>Hira Fatima · Rawalpindi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     9 · FINAL CTA — bottles settle on marble like a plated arrangement
+     ============================================================ -->
+<section class="cta marble" id="order">
+  <div class="cta-inner">
+    <span class="eyebrow">AS Perfumes</span>
+    <h2 class="section-title">Your signature scent <span class="script">is waiting.</span></h2>
+    <p class="script">Elegance in every spray.</p>
+
+    <div class="cta-plate" id="ctaPlate">
+      <div class="cta-bottle">
+        <!-- IMG: Lavender bottle cut-out — replace here -->
+        <img src="assets/bottles/lavender.png" alt="Lavender EDP" loading="lazy"><span class="plate-glow"></span><span>Lavender</span>
+      </div>
+      <div class="cta-bottle">
+        <!-- IMG: Office For Men bottle cut-out — replace here -->
+        <img src="assets/bottles/office-for-men.png" alt="Office For Men EDP" loading="lazy"><span class="plate-glow"></span><span>Office For Men</span>
+      </div>
+      <div class="cta-bottle">
+        <!-- IMG: 9 PM bottle cut-out — replace here -->
+        <img src="assets/bottles/9pm.png" alt="9 PM EDP" loading="lazy"><span class="plate-glow"></span><span>9 PM</span>
+      </div>
+      <div class="cta-bottle">
+        <!-- IMG: Fogg Classic bottle cut-out — replace here -->
+        <img src="assets/bottles/fogg-classic.png" alt="Fogg Classic EDP" loading="lazy"><span class="plate-glow"></span><span>Fogg Classic</span>
+      </div>
+    </div>
+
+    <!-- SOCIAL LINKS: replace the hrefs below with your real WhatsApp / Instagram -->
+    <div class="cta-social">
+      <a class="btn btn-wa" href="https://wa.me/923128761507?text=Hi%20AS%20Perfumes%2C%20I%27d%20like%20to%20order%20a%20fragrance." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.7.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>
+        Order on WhatsApp
+      </a>
+      <a class="btn btn-ig" href="https://www.instagram.com/as_perfumes_20?utm_source=ig_web_button_share_sheet&amp;gwpx=ZDNlZDc0MzIxNw==" title="Send us a message on Instagram" aria-label="Message us on Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.3-.6.7-.8 1.2-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.3.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.3.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.3-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm6.3-8.2a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg>
+        Message on Instagram
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     10 · FOOTER
+     ============================================================ -->
+<footer class="footer" id="footer">
+  <div class="footer-grid">
+    <div class="f-brand">
+      <div class="f-logo">
+        <!-- LOGO: same inline SVG as the navbar — subtitle FRAGRANCES (correct spelling) -->
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#C9A24B" stroke-width="1.6"/>
+          <text x="52" y="60" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="36" font-weight="600" fill="#C9A24B">AS</text>
+          <text x="50" y="88" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" letter-spacing="2.2" fill="#C9A24B">FRAGRANCES</text>
+        </svg>
+        <div>
+          <div class="nl-name">AS Perfumes</div>
+          <div class="nl-sub">Fragrances</div>
+        </div>
+      </div>
+      <p>Elegance in every spray. Luxury eau de parfums, blended in small batches and bottled for the moments that matter.</p>
+      <div class="socials">
+        <!-- SOCIAL LINKS: replace with your real Instagram / WhatsApp -->
+        <a href="https://www.instagram.com/as_perfumes_20?utm_source=ig_web_button_share_sheet&amp;gwpx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zm6.3-8.2a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg></a>
+        <a href="https://wa.me/923128761507" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.7.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg></a>
+      </div>
+    </div>
+
+    <div>
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#craft">The Craft</a></li>
+        <li><a href="#pyramid">Fragrance Pyramid</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5>Support</h5>
+      <ul>
+        <!-- placeholder links: point these to your real pages -->
+        <li><a href="#">Shipping &amp; Delivery</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#order">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5>Contact</h5>
+      <ul class="f-contact">
+        <!-- CONTACT DETAILS: replace with your real phone / email -->
+        <li><a href="tel:+923128761507">03128761507</a></li>
+        <li><a href="mailto:Asperfumes2629@gmail.com">Asperfumes2629@gmail.com</a></li>
+        <li><a href="https://wa.me/923128761507" target="_blank" rel="noopener">WhatsApp us</a></li>
+        <li>Mon – Sat · 10 am – 8 pm</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-base">
+    <span>© <span id="year">2026</span> AS Perfumes. All rights reserved.</span>
+    <span>Elegance in every spray.</span>
+  </div>
+</footer>
+
+<!-- floating WhatsApp button -->
+<a class="wa-float" href="https://wa.me/923128761507?text=Hi%20AS%20Perfumes%2C%20I%27d%20like%20to%20order%20a%20fragrance." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4-.1.7.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>
+</a>
+
+<!-- ambient audio: drop your loop at assets/audio/ambient.mp3 -->
+<audio id="ambient" src="assets/audio/ambient.mp3" loop preload="none"></audio>
+
+<!-- ============================================================
+     CART DRAWER — in-memory; checkout hands the order to WhatsApp
+     ============================================================ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><b id="cartTotal">PKR 0</b></div>
+    <!-- CHECKOUT: opens WhatsApp with the order + total, number wa.me/923128761507 -->
+    <a class="btn btn-wa" id="checkoutWa" target="_blank" rel="noopener" href="#">Checkout on WhatsApp</a>
+    <button class="btn btn-ghost" id="cartClear" type="button">Clear cart</button>
+  </div>
+</aside>
+
+<!-- GSAP 3 + ScrollTrigger + Lenis via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+/* ============================================================
+   AS PERFUMES — scroll-driven interactions
+   GSAP 3 · ScrollTrigger · Lenis
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var docEl = document.documentElement;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isTouch = window.matchMedia('(pointer: coarse)').matches;
+  var hasGSAP = !!(window.gsap && window.ScrollTrigger);
+
+  if (reduced) docEl.classList.add('reduced');
+  if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  document.addEventListener('DOMContentLoaded', init);
+  if (document.readyState !== 'loading') init();
+  var booted = false;
+
+  function init() {
+    if (booted) return;
+    booted = true;
+
+    /* -------------------------------------------------
+       Smooth scrolling — Lenis
+       ------------------------------------------------- */
+    var lenis = null;
+    if (!reduced && window.Lenis) {
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.6 });
+      if (hasGSAP) {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+      }
+    }
+    /* expose for anchor helper */
+    window.__lenis = lenis;
+
+    /* -------------------------------------------------
+       Preloader — monogram draws itself, curtain lifts
+       ------------------------------------------------- */
+    var preloader = $('#preloader');
+    function hidePreloader(fast) {
+      if (!preloader) return;
+      if (hasGSAP && !fast && !reduced) {
+        gsap.to(preloader, {
+          yPercent: -100, duration: 1.05, ease: 'power4.inOut', delay: 0.15,
+          onComplete: function () { preloader.style.display = 'none'; ScrollTrigger.refresh(); }
+        });
+      } else {
+        preloader.style.display = 'none';
+      }
+      startHero();
+    }
+
+    if (hasGSAP && !reduced) {
+      var pl = gsap.timeline({ onComplete: function () { hidePreloader(false); } });
+      pl.to('.pl-ring', { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 0)
+        .to('.pl-as',   { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut' }, 0.25)
+        .to('.pl-sub',  { opacity: 1, duration: 0.6, ease: 'power2.out' }, 1.15)
+        .to('.pl-tag',  { opacity: 1, duration: 0.6, ease: 'power2.out' }, 1.3)
+        .to('.pl-bar i', { scaleX: 1, duration: 1.5, ease: 'power1.inOut' }, 0.2);
+      /* safety: never trap the user behind the preloader */
+      setTimeout(function () { if (preloader.style.display !== 'none') hidePreloader(true); }, 6000);
+    } else {
+      hidePreloader(true);
+    }
+
+    /* -------------------------------------------------
+       Navbar — blur on scroll, mobile drawer, anchors
+       ------------------------------------------------- */
+    var nav = $('#nav');
+    function onScroll(y) { nav.classList.toggle('scrolled', (y || window.scrollY) > 40); }
+    if (lenis) lenis.on('scroll', function (e) { onScroll(e.scroll); });
+    window.addEventListener('scroll', function () { onScroll(); }, { passive: true });
+
+    var burger = $('#hamburger'), menu = $('#mobileMenu');
+    burger.addEventListener('click', function () {
+      var open = document.body.classList.toggle('menu-open');
+      if (lenis) open ? lenis.stop() : lenis.start();
+    });
+    $$('#mobileMenu a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.body.classList.remove('menu-open');
+        if (lenis) lenis.start();
+      });
+    });
+
+    /* smooth anchor scrolling */
+    $$('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        var target = $(id);
+        if (!target) return;
+        e.preventDefault();
+        if (lenis) lenis.scrollTo(target, { offset: -70, duration: 1.4 });
+        else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      });
+    });
+
+    /* -------------------------------------------------
+       Custom gold cursor (desktop only)
+       ------------------------------------------------- */
+    if (!isTouch && !reduced && hasGSAP) {
+      docEl.classList.add('has-cursor');
+      var dot = $('.cursor-dot'), ring = $('.cursor-ring');
+      var dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' });
+      var dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' });
+      var rx = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' });
+      var ry = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
+      window.addEventListener('mousemove', function (e) {
+        gsap.to([dot, ring], { opacity: 1, duration: 0.3, overwrite: 'auto' });
+        dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
+      });
+      document.addEventListener('mouseover', function (e) {
+        if (e.target.closest('a,button,.card,.exp-item,.gal-item')) docEl.classList.add('cursor-hot');
+      });
+      document.addEventListener('mouseout', function (e) {
+        if (e.target.closest('a,button,.card,.exp-item,.gal-item')) docEl.classList.remove('cursor-hot');
+      });
+      document.addEventListener('mouseleave', function () {
+        gsap.to([dot, ring], { opacity: 0, duration: 0.3 });
+      });
+    }
+
+    /* -------------------------------------------------
+       HERO — bokeh, split-letter reveal, float + parallax
+       ------------------------------------------------- */
+    var bokehBox = $('#bokeh');
+    var bokehCount = window.innerWidth < 768 ? 12 : 24;
+    for (var i = 0; i < bokehCount; i++) {
+      var b = document.createElement('i');
+      var size = 6 + Math.random() * 42;
+      b.style.width = b.style.height = size + 'px';
+      b.style.left = (Math.random() * 100) + '%';
+      b.style.top = (Math.random() * 100) + '%';
+      b.style.opacity = (0.15 + Math.random() * 0.4).toFixed(2);
+      bokehBox.appendChild(b);
+      if (hasGSAP && !reduced) {
+        gsap.to(b, {
+          x: 'random(-70,70)', y: 'random(-90,90)', scale: 'random(0.7,1.35)',
+          opacity: 'random(0.1,0.55)',
+          duration: 'random(6,13)', repeat: -1, yoyo: true, ease: 'sine.inOut',
+          delay: Math.random() * 4
+        });
+      }
+    }
+
+    /* split headline into characters */
+    var splitEl = $('[data-split]');
+    if (splitEl) splitEl.innerHTML = wrapSplit(splitEl);
+    function wrapSplit(node) {
+      var out = '';
+      Array.prototype.forEach.call(node.childNodes, function (n) {
+        if (n.nodeType === 3) {
+          out += n.textContent.split(/(\s+)/).map(function (w) {
+            if (/^\s+$/.test(w) || w === '') return w;
+            return '<span class="word">' + w.split('').map(function (c) {
+              return '<span class="char">' + c + '</span>';
+            }).join('') + '</span>';
+          }).join('');
+        } else if (n.nodeType === 1) {
+          out += '<span class="' + n.className + '">' + wrapSplit(n) + '</span>';
+        }
+      });
+      return out;
+    }
+
+    var heroStarted = false;
+    function startHero() {
+      if (heroStarted || !hasGSAP) return;
+      heroStarted = true;
+      if (reduced) return; /* natural state is already visible */
+
+      var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      tl.from('.hero-bottle', { y: 90, scale: 0.82, opacity: 0, duration: 1.4 }, 0)
+        .from('.hero .eyebrow', { y: 26, opacity: 0, duration: 0.9 }, 0.15)
+        .from('.hero h1 .char', { yPercent: 130, opacity: 0, rotateX: -55, duration: 1, stagger: 0.028 }, 0.3)
+        .from('.hero-tag', { y: 24, opacity: 0, duration: 0.9 }, 0.75)
+        .from('.hero-sub', { y: 24, opacity: 0, duration: 0.9 }, 0.9)
+        .from('.hero-cta .btn', { y: 26, opacity: 0, duration: 0.8, stagger: 0.12 }, 1.0)
+        .from('.scroll-cue', { opacity: 0, duration: 0.8 }, 1.4);
+
+      /* slow float + gentle rotation */
+      gsap.to('#heroBottle', {
+        y: 20, rotation: 2.5, duration: 4.5, yoyo: true, repeat: -1, ease: 'sine.inOut'
+      });
+      /* mouse parallax */
+      if (!isTouch) {
+        var qx = gsap.quickTo('#heroBottle', 'x', { duration: 0.9, ease: 'power3' });
+        var qy = gsap.quickTo('#heroBottle', 'yPercent', { duration: 0.9, ease: 'power3' });
+        var hero = $('#hero');
+        hero.addEventListener('mousemove', function (e) {
+          var r = hero.getBoundingClientRect();
+          qx(((e.clientX - r.left) / r.width - 0.5) * 46);
+          qy(((e.clientY - r.top) / r.height - 0.5) * 10);
+        });
+        hero.addEventListener('mouseleave', function () { qx(0); qy(0); });
+      }
+      /* hero fades away as you leave */
+      gsap.to('.hero-inner', {
+        y: -110, opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'center center', end: 'bottom top', scrub: true }
+      });
+      gsap.to('.hero-glow', {
+        scale: 1.4, opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+    }
+
+    if (!hasGSAP) { /* no library: make sure nothing stays hidden */
+      if (preloader) preloader.style.display = 'none';
+      return;
+    }
+
+    /* -------------------------------------------------
+       2 · SIGNATURE EXPLOSION — pinned, scrubbed
+       ------------------------------------------------- */
+    var expItems = $$('.exp-item').filter(function (el) { return el.offsetParent !== null; });
+
+    if (reduced) {
+      /* static "exploded" state, no pinning */
+      expItems.forEach(function (it) {
+        gsap.set(it, {
+          x: +it.dataset.x * 0.8, y: +it.dataset.y * 0.8,
+          rotation: +it.dataset.rot, opacity: 1
+        });
+        gsap.set(it.querySelector('.exp-label'), { opacity: 1 });
+        gsap.set(it.querySelector('.exp-label path'), { strokeDashoffset: 0 });
+      });
+      gsap.set('#expHint', { opacity: 0 });
+    } else {
+      var expTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#craft', start: 'top top', end: '+=320%',
+          pin: true, scrub: 1, anticipatePin: 1
+        }
+      });
+
+      /* phase 1 — copy fades, bottle lifts and glows */
+      expTl.to('#expCopy', { opacity: 0, y: -50, duration: 0.6 }, 0)
+           .to('#expHint', { opacity: 0, duration: 0.4 }, 0.25)
+           .fromTo('#expBottle', { y: 0, scale: 1 },
+                   { y: -70, scale: 1.08, duration: 1, ease: 'power2.out' }, 0)
+           .fromTo('.exp-bottle-halo', { scale: 0.8, opacity: 0.5 },
+                   { scale: 1.35, opacity: 1, duration: 1 }, 0);
+
+      /* phase 2 — ingredients burst out, rotate slowly, labels draw in.
+         travel shortens on narrow screens so nothing flies off-screen */
+      var travel = window.innerWidth < 860 ? 0.4 : (window.innerWidth < 1180 ? 0.72 : 1);
+      expItems.forEach(function (it, i) {
+        var tx = (+it.dataset.x) * travel, ty = (+it.dataset.y) * travel, tr = +it.dataset.rot;
+        var at = 0.85 + i * 0.09;
+        expTl.to(it, { opacity: 1, x: tx, y: ty, rotation: tr, scale: 1, duration: 1.15, ease: 'power3.out' }, at)
+             .to(it, { rotation: tr + (i % 2 ? 16 : -16), duration: 2.4, ease: 'sine.inOut' }, at + 1.5)
+             .to(it.querySelector('.exp-label'), { opacity: 1, duration: 0.5 }, at + 0.55)
+             .to(it.querySelector('.exp-label path'), { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' }, at + 0.6);
+      });
+
+      /* phase 3 — everything swirls back into the bottle */
+      var back = 4.7;
+      expTl.to('#expSwirl', { rotation: 335, duration: 2.6, ease: 'power1.inOut' }, back - 0.3);
+      expItems.forEach(function (it, i) {
+        expTl.to(it.querySelector('.exp-label'), { opacity: 0, duration: 0.4 }, back + i * 0.04)
+             .to(it, {
+               x: 0, y: 0, scale: 0.15, opacity: 0,
+               rotation: '+=' + (i % 2 ? 220 : -220), duration: 1.5, ease: 'power2.in'
+             }, back + 0.25 + i * 0.07);
+      });
+      expTl.to('#expBottle', { y: 0, scale: 1, duration: 1.4, ease: 'power2.inOut' }, back + 0.9)
+           .to('.exp-bottle-halo', { scale: 1, opacity: 0.6, duration: 1.4 }, back + 0.9)
+           .to('#expSwirl', { rotation: 360, duration: 1.2, ease: 'power2.out' }, back + 1.4)
+           .to('.exp-bottle-halo', { opacity: 1, scale: 1.1, duration: 0.7, ease: 'sine.inOut' }, '+=0.2')
+           .to('.exp-bottle-halo', { opacity: 0.6, scale: 1, duration: 0.7, ease: 'sine.inOut' });
+    }
+
+    /* -------------------------------------------------
+       3 · COLLECTION — colour wash, 3D tilt, sizes, ripple
+       ------------------------------------------------- */
+    var collection = $('#collection');
+    $$('.card').forEach(function (card) {
+      var tint = card.dataset.tint || '#C9A24B';
+      var rgb = hexToRgb(tint);
+
+      card.addEventListener('mouseenter', function () {
+        collection.style.backgroundColor = 'rgba(' + rgb + ',0.14)';
+      });
+      card.addEventListener('mouseleave', function () {
+        collection.style.backgroundColor = '';
+      });
+
+      if (!isTouch && !reduced) {
+        gsap.set(card, { transformPerspective: 1200 });
+        var qrx = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3' });
+        var qry = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3' });
+        var qix = gsap.quickTo($('.card-media img', card), 'x', { duration: 0.7, ease: 'power3' });
+        var qiy = gsap.quickTo($('.card-media img', card), 'y', { duration: 0.7, ease: 'power3' });
+        card.addEventListener('mousemove', function (e) {
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          qrx(px * 14); qry(-py * 12);
+          qix(px * -16); qiy(py * -14);
+        });
+        card.addEventListener('mouseleave', function () {
+          qrx(0); qry(0); qix(0); qiy(0);
+        });
+      }
+
+      /* size selector (30 ml / 50 ml) */
+      var sizes = $$('.card-sizes button', card);
+      sizes.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sizes.forEach(function (s) { s.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+        });
+      });
+
+        /* Add to Cart — gold ripple + confirmation + add to in-memory cart */
+      var addBtn = $('.btn-add', card);
+      addBtn.addEventListener('click', function (e) {
+        /* ---- in-memory cart (no localStorage / no local server) ---- */
+        cartAdd(readCard(card));
+        /* ---- gold ripple ---- */
+        var r = addBtn.getBoundingClientRect();
+        var rip = document.createElement('span');
+        rip.className = 'ripple';
+        var rad = Math.max(r.width, r.height);
+        rip.style.width = rip.style.height = rad * 2 + 'px';
+        rip.style.left = (e.clientX - r.left) + 'px';
+        rip.style.top = (e.clientY - r.top) + 'px';
+        addBtn.appendChild(rip);
+        gsap.fromTo(rip, { scale: 0, opacity: 0.7 },
+          { scale: 1, opacity: 0, duration: 0.75, ease: 'power2.out',
+            onComplete: function () { rip.remove(); } });
+
+        var label = addBtn.querySelector('span');
+        addBtn.classList.add('added');
+        label.textContent = 'Added ✓';
+        clearTimeout(addBtn._t);
+        addBtn._t = setTimeout(function () {
+          addBtn.classList.remove('added');
+          label.textContent = 'Add to Cart';
+        }, 1600);
+      });
+
+      /* Buy Now — skip the cart, open a WhatsApp order for this one item */
+      var buyBtn = $('.btn-buy', card);
+      if (buyBtn) buyBtn.addEventListener('click', function () { buyNow(readCard(card)); });
+    });
+
+    /* cards rise in */
+    gsap.from('.card', {
+      y: 90, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '#cards', start: 'top 82%' }
+    });
+    gsap.from('.collection-head > *', {
+      y: 44, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.collection-head', start: 'top 85%' }
+    });
+
+    /* -------------------------------------------------
+       4 · FRAGRANCE PYRAMID — layers + filling gold rings
+       ------------------------------------------------- */
+    /* -------------------------------------------------
+       CART — in-memory (no local server / no localStorage)
+       Add to Cart · Buy Now · WhatsApp checkout
+       ------------------------------------------------- */
+    var cart = [];
+    var WA_NUMBER = '923128761507'; /* WhatsApp order line → https://wa.me/923128761507 */
+    var cartDrawer = $('#cartDrawer'), cartOverlay = $('#cartOverlay');
+
+    function money(n) { return 'PKR ' + n.toLocaleString('en-US'); }
+
+    /* read name / selected size / price out of a product card */
+    function readCard(card) {
+      var nameEl = card.querySelector('h3');
+      var active = card.querySelector('.card-sizes button.is-active');
+      var name = nameEl ? nameEl.textContent.trim() : 'AS Perfumes fragrance';
+      var size = '', num = 0;
+      if (active) {
+        var b = active.querySelector('b');
+        var priceTxt = b ? b.textContent.trim() : '';
+        size = active.textContent.replace(priceTxt, '').trim();   /* e.g. "30 ml" */
+        num = parseInt(priceTxt.replace(/[^\d]/g, ''), 10) || 0;   /* PKR number  */
+      }
+      return { name: name, size: size, num: num };
+    }
+
+    function cartAdd(item) {
+      var key = item.name + '|' + item.size;
+      for (var i = 0; i < cart.length; i++) {
+        if ((cart[i].name + '|' + cart[i].size) === key) { cart[i].qty++; renderCart(); return; }
+      }
+      item.qty = 1; cart.push(item); renderCart(); openCart();
+    }
+
+    /* build a Pakistani WhatsApp order message (PKR) */
+    function buildOrder(items) {
+      var lines = ['Hi AS Perfumes! I\'d like to order:', ''], total = 0;
+      items.forEach(function (it) {
+        var sub = it.num * it.qty; total += sub;
+        lines.push(it.qty + ' x ' + it.name + (it.size ? ' (' + it.size + ')' : '') + ' — ' + money(sub));
+      });
+      lines.push('', 'Total: ' + money(total), '', 'Please confirm and share my delivery details. Thank you!');
+      return lines.join('\n');
+    }
+    function waLink(items) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildOrder(items)); }
+
+    function renderCart() {
+      var count = cart.reduce(function (a, it) { return a + it.qty; }, 0);
+      var total = cart.reduce(function (a, it) { return a + it.num * it.qty; }, 0);
+      var countEl = $('#cartCount'); countEl.textContent = count; countEl.classList.toggle('show', count > 0);
+      $('#cartTotal').textContent = money(total);
+      var checkout = $('#checkoutWa');
+      checkout.href = cart.length ? waLink(cart) : '#';
+      checkout.setAttribute('aria-disabled', cart.length ? 'false' : 'true');
+      var box = $('#cartItems');
+      if (!cart.length) {
+        box.innerHTML = '<p class="cart-empty">Your cart is empty.<br>Add a fragrance to begin.</p>';
+        return;
+      }
+      box.innerHTML = '';
+      cart.forEach(function (it, idx) {
+        var row = document.createElement('div'); row.className = 'cart-item';
+        row.innerHTML =
+          '<div class="ci-info"><div class="ci-name"></div><div class="ci-meta"></div><div class="ci-price"></div></div>' +
+          '<div class="ci-qty"><button type="button" data-d="-1" aria-label="Decrease">−</button><span>' + it.qty + '</span><button type="button" data-d="1" aria-label="Increase">+</button></div>' +
+          '<button class="ci-remove" type="button">Remove</button>';
+        row.querySelector('.ci-name').textContent = it.name;
+        row.querySelector('.ci-meta').textContent = it.size;
+        row.querySelector('.ci-price').textContent = money(it.num * it.qty);
+        row.querySelector('.ci-qty [data-d="-1"]').addEventListener('click', function () { it.qty--; if (it.qty < 1) cart.splice(idx, 1); renderCart(); });
+        row.querySelector('.ci-qty [data-d="1"]').addEventListener('click', function () { it.qty++; renderCart(); });
+        row.querySelector('.ci-remove').addEventListener('click', function () { cart.splice(idx, 1); renderCart(); });
+        box.appendChild(row);
+      });
+    }
+
+    function openCart() {
+      cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden', 'false');
+      cartOverlay.classList.add('open'); cartOverlay.hidden = false;
+      if (lenis) lenis.stop(); document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden', 'true');
+      cartOverlay.classList.remove('open'); setTimeout(function () { cartOverlay.hidden = true; }, 400);
+      if (lenis) lenis.start(); document.body.style.overflow = '';
+    }
+
+    /* Buy Now → straight to a one-item WhatsApp order */
+    function buyNow(item) { window.open(waLink([{ name: item.name, size: item.size, num: item.num, qty: 1 }]), '_blank', 'noopener'); }
+
+    $('#cartBtn').addEventListener('click', openCart);
+    $('#cartClose').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+    $('#cartClear').addEventListener('click', function () { cart.length = 0; renderCart(); });
+    $('#checkoutWa').addEventListener('click', function (e) { if (!cart.length) e.preventDefault(); });
+    /* WhatsApp opens the order; leave the cart as-is so nothing is lost */
+    renderCart();
+
+    /* -------------------------------------------------
+       4 · FRAGRANCE PYRAMID — layers + filling gold rings
+       ------------------------------------------------- */
+    gsap.from('.pyr-layer', {
+      x: -50, opacity: 0, duration: 0.9, stagger: 0.18, ease: 'power3.out',
+      scrollTrigger: { trigger: '#pyrLayers', start: 'top 78%' }
+    });
+    gsap.to('#pyrLayers', {
+      '--thread': 1, duration: 1.6, ease: 'power2.out',
+      scrollTrigger: { trigger: '#pyrLayers', start: 'top 78%' }
+    });
+    $$('.pyr-icon .ring circle').forEach(function (c, i) {
+      gsap.to(c, {
+        strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut', delay: i * 0.18,
+        scrollTrigger: { trigger: '#pyrLayers', start: 'top 78%' }
+      });
+    });
+    gsap.to('.pv-bottle', {
+      y: -50, rotation: 3, ease: 'none',
+      scrollTrigger: { trigger: '#pyramid', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+    gsap.from('.pyramid-copy > *', {
+      y: 40, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.pyramid-copy', start: 'top 80%' }
+    });
+
+    /* -------------------------------------------------
+       5 · WHY AS PERFUMES — badge stagger + gold count-ups
+       ------------------------------------------------- */
+    gsap.from('.badge', {
+      y: 70, opacity: 0, duration: 0.95, stagger: 0.14, ease: 'power3.out',
+      scrollTrigger: { trigger: '#badges', start: 'top 80%' }
+    });
+    $$('.badge-num').forEach(function (el) {
+      var target = parseFloat(el.dataset.count);
+      var dec = parseInt(el.dataset.decimals || 0, 10);
+      var suffix = el.dataset.suffix || '';
+      var obj = { v: 0 };
+      gsap.to(obj, {
+        v: target, duration: 2, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' },
+        onUpdate: function () { el.textContent = obj.v.toFixed(dec) + suffix; }
+      });
+    });
+    gsap.from('.why-head > *', {
+      y: 44, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.why-head', start: 'top 85%' }
+    });
+
+    /* -------------------------------------------------
+       6 · 9 PM NIGHT MODE — darken + sliding spotlight
+       ------------------------------------------------- */
+    var starsBox = $('#nightStars');
+    var starCount = window.innerWidth < 768 ? 26 : 60;
+    for (var s = 0; s < starCount; s++) {
+      var st = document.createElement('i');
+      st.style.left = (Math.random() * 100) + '%';
+      st.style.top = (Math.random() * 100) + '%';
+      starsBox.appendChild(st);
+      if (!reduced) {
+        gsap.to(st, { opacity: 'random(0.1,0.9)', duration: 'random(1.5,4)',
+          repeat: -1, yoyo: true, ease: 'sine.inOut', delay: Math.random() * 3 });
+      }
+    }
+    if (!reduced) {
+      gsap.fromTo('#night', { backgroundColor: '#0B0B0D' },
+        { backgroundColor: '#04100f', ease: 'none',
+          scrollTrigger: { trigger: '#night', start: 'top 80%', end: 'top 20%', scrub: true } });
+      /* spotlight reflection slides across the bottle with the scroll */
+      gsap.fromTo('#nightSpot', { xPercent: -140 },
+        { xPercent: 520, ease: 'none',
+          scrollTrigger: { trigger: '#night', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+      gsap.from('.night-copy > *', {
+        y: 50, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out',
+        scrollTrigger: { trigger: '#night', start: 'top 65%' }
+      });
+      gsap.fromTo('#nightBottle', { y: 70, scale: 0.94 },
+        { y: -40, scale: 1, ease: 'none',
+          scrollTrigger: { trigger: '#night', start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
+
+    /* -------------------------------------------------
+       7 · GALLERY — horizontal strip + zoom (desktop)
+       ------------------------------------------------- */
+    var gViewport = $('#galleryViewport'), gTrack = $('#galleryTrack');
+    var mm = gsap.matchMedia();
+
+    mm.add('(min-width: 861px) and (prefers-reduced-motion: no-preference)', function () {
+      var tween = gsap.to(gTrack, {
+        x: function () { return -(gTrack.scrollWidth - window.innerWidth + 60); },
+        ease: 'none',
+        scrollTrigger: {
+          trigger: gViewport, start: 'top top',
+          end: function () { return '+=' + (gTrack.scrollWidth - window.innerWidth + 60); },
+          pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1
+        }
+      });
+      /* zoom each photo out as it crosses the screen */
+      $$('.gal-item img').forEach(function (img) {
+        gsap.fromTo(img, { scale: 1.25 }, {
+          scale: 1, ease: 'none',
+          scrollTrigger: {
+            trigger: img.parentNode, containerAnimation: tween,
+            start: 'left 95%', end: 'left 35%', scrub: true
+          }
+        });
+      });
+      gsap.from('.gallery-head > *', {
+        y: 44, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+        scrollTrigger: { trigger: '.gallery-head', start: 'top 85%' }
+      });
+      return function () { gsap.set(gTrack, { clearProps: 'x' }); };
+    });
+
+    /* mobile (or reduced motion): native swipe strip */
+    mm.add('(max-width: 860px), (prefers-reduced-motion: reduce)', function () {
+      gViewport.classList.add('native');
+      return function () { gViewport.classList.remove('native'); };
+    });
+
+    /* -------------------------------------------------
+       8 · TESTIMONIALS — seamless auto-slide
+       ------------------------------------------------- */
+    var vTrack = $('#voicesTrack');
+    if (!reduced) {
+      var originals = $$('.quote', vTrack);
+      originals.forEach(function (q) { vTrack.appendChild(q.cloneNode(true)); });
+      var gap = parseFloat(getComputedStyle(vTrack).columnGap || getComputedStyle(vTrack).gap) || 26;
+      var firstW = 0;
+      originals.forEach(function (q, idx) { firstW += q.offsetWidth + (idx ? gap : 0); });
+      /* one full set + one gap per cycle = seamless loop (the clone makes it invisible) */
+      var vTween = gsap.to(vTrack, {
+        x: -(firstW + gap), duration: 44, ease: 'none', repeat: -1
+      });
+      var vp = $('.voices-viewport');
+      vp.addEventListener('mouseenter', function () { vTween.timeScale(0.15); });
+      vp.addEventListener('mouseleave', function () { vTween.timeScale(1); });
+      gsap.from('.voices-head > *', {
+        y: 44, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+        scrollTrigger: { trigger: '.voices-head', start: 'top 85%' }
+      });
+    }
+
+    /* -------------------------------------------------
+       9 · FINAL CTA — bottles settle onto the marble plate
+       ------------------------------------------------- */
+    gsap.from('.cta-bottle', {
+      y: -170, opacity: 0, duration: 1.15, stagger: 0.14, ease: 'bounce.out',
+      scrollTrigger: { trigger: '#ctaPlate', start: 'top 85%' }
+    });
+    gsap.to('#ctaPlate', {
+      '--plate': 1, duration: 1.4, delay: 0.5, ease: 'power2.out',
+      scrollTrigger: { trigger: '#ctaPlate', start: 'top 85%' }
+    });
+    gsap.from('.cta-inner > .eyebrow, .cta-inner > h2, .cta-inner > .script, .cta-social', {
+      y: 50, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '#order', start: 'top 75%' }
+    });
+
+    /* -------------------------------------------------
+       Global reveals for remaining sections
+       ------------------------------------------------- */
+    gsap.utils.toArray('.footer .f-brand, .footer-grid > div:not(.f-brand)').forEach(function (el, i) {
+      gsap.from(el, {
+        y: 40, opacity: 0, duration: 0.9, delay: i * 0.08, ease: 'power3.out',
+        scrollTrigger: { trigger: '.footer', start: 'top 85%' }
+      });
+    });
+
+    /* -------------------------------------------------
+       Ambient sound toggle (optional — add your mp3)
+       ------------------------------------------------- */
+    var ambient = $('#ambient'), soundBtn = $('#soundToggle');
+    soundBtn.addEventListener('click', function () {
+      if (ambient.paused) {
+        ambient.volume = 0.35;
+        ambient.play().then(function () {
+          soundBtn.style.borderColor = '#C9A24B';
+          soundBtn.style.background = 'rgba(201,162,75,.14)';
+        }).catch(function () {
+          soundBtn.title = 'Add assets/audio/ambient.mp3 to enable sound';
+          soundBtn.style.opacity = 0.45;
+        });
+      } else {
+        ambient.pause();
+        soundBtn.style.borderColor = '';
+        soundBtn.style.background = '';
+      }
+    });
+
+    /* -------------------------------------------------
+       Reduced motion: kill every scroll animation and
+       restore elements to their natural, fully-visible state
+       ------------------------------------------------- */
+    if (reduced) {
+      ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
+      gsap.set(
+        '.card, .collection-head > *, .pyr-layer, .badge, .why-head > *, ' +
+        '.pv-bottle, .pyramid-copy > *, .cta-bottle, .cta-inner > .eyebrow, ' +
+        '.cta-inner > h2, .cta-inner > .script, .cta-social, ' +
+        '.footer .f-brand, .footer-grid > div:not(.f-brand)',
+        { clearProps: 'all' }
+      );
+      /* final counter values, thread and plate line drawn in full */
+      $$('.badge-num').forEach(function (el) {
+        var dec = parseInt(el.dataset.decimals || 0, 10);
+        el.textContent = parseFloat(el.dataset.count).toFixed(dec) + (el.dataset.suffix || '');
+      });
+      gsap.set('#pyrLayers', { '--thread': 1 });
+      gsap.set('#ctaPlate', { '--plate': 1 });
+    }
+
+    /* -------------------------------------------------
+       misc
+       ------------------------------------------------- */
+    $('#year').textContent = new Date().getFullYear();
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+
+    /* ---------- helpers ---------- */
+    function hexToRgb(hex) {
+      var h = hex.replace('#', '');
+      var n = parseInt(h.length === 3 ? h.split('').map(function (c) { return c + c; }).join('') : h, 16);
+      return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
+

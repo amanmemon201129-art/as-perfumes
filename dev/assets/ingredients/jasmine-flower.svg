@@ -1,0 +1,39 @@
+<!-- IMG: Jasmine flower (explosion ingredient "Jasmine") — AI-generated WebP/PNG can replace this file at the same path -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Jasmine flower">
+  <defs>
+    <radialGradient id="jasmPetal" cx="0.4" cy="0.35" r="0.95">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#fdf7ee"/><stop offset="1" stop-color="#efe0cf"/>
+    </radialGradient>
+    <radialGradient id="jasmPetal2" cx="0.5" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#e9d8c4"/>
+    </radialGradient>
+    <radialGradient id="jasmCenter" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9a8"/><stop offset="0.6" stop-color="#f3c65e"/><stop offset="1" stop-color="#d99f2f"/>
+    </radialGradient>
+  </defs>
+  <!-- five petals -->
+  <g>
+    <path d="M110 106 C 88 84 84 48 104 30 C 124 12 154 24 158 50 C 162 76 138 100 110 106 Z" fill="url(#jasmPetal)"/>
+    <path d="M114 110 C 140 96 174 104 184 128 C 194 152 176 178 150 178 C 124 178 108 152 114 110 Z" fill="url(#jasmPetal2)" transform="rotate(14 150 144)"/>
+    <path d="M106 112 C 84 132 48 134 34 116 C 20 98 30 68 54 62 C 78 56 100 84 106 112 Z" fill="url(#jasmPetal)" transform="rotate(-8 66 96)"/>
+    <path d="M104 116 C 84 140 84 176 106 190 C 128 204 156 190 160 164 C 164 138 134 116 104 116 Z" fill="url(#jasmPetal2)" transform="rotate(6 124 160)"/>
+    <path d="M116 108 C 142 84 146 50 128 32" fill="none" stroke="#e7d4bf" stroke-width="0" />
+    <path d="M112 108 C 138 118 168 110 178 86 C 188 62 170 36 146 38 C 122 40 108 76 112 108 Z" fill="url(#jasmPetal)" transform="rotate(-16 148 74)"/>
+  </g>
+  <!-- petal veins -->
+  <g fill="none" stroke="#e3cdb6" stroke-width="1.8" stroke-linecap="round" opacity="0.8">
+    <path d="M110 100 C 112 80 110 60 106 44"/>
+    <path d="M118 116 C 140 128 160 144 166 164"/>
+    <path d="M100 112 C 82 106 66 92 58 76"/>
+    <path d="M108 120 C 104 144 104 166 110 184"/>
+    <path d="M120 104 C 140 92 158 76 166 58"/>
+  </g>
+  <!-- golden center -->
+  <circle cx="110" cy="112" r="20" fill="url(#jasmCenter)"/>
+  <g fill="#c98f22" opacity="0.85">
+    <circle cx="104" cy="106" r="4"/><circle cx="116" cy="108" r="4"/>
+    <circle cx="108" cy="118" r="4"/><circle cx="118" cy="118" r="3.5"/>
+  </g>
+  <!-- dew highlight -->
+  <ellipse cx="86" cy="70" rx="9" ry="5" fill="#ffffff" opacity="0.9" transform="rotate(-36 86 70)"/>
+</svg>

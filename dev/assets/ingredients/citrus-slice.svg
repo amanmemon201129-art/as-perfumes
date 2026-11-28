@@ -1,0 +1,43 @@
+<!-- IMG: Citrus slice — bergamot (explosion ingredient "Bergamot") — AI-generated WebP/PNG can replace this file at the same path -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Bergamot slice">
+  <defs>
+    <radialGradient id="citFlesh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f7f0a8"/><stop offset="0.55" stop-color="#e9dd72"/><stop offset="1" stop-color="#cfd45f"/>
+    </radialGradient>
+    <linearGradient id="citRind" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9e06a"/><stop offset="0.5" stop-color="#b9c845"/><stop offset="1" stop-color="#98ab33"/>
+    </linearGradient>
+    <linearGradient id="citSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9d957"/><stop offset="1" stop-color="#8ea32c"/>
+    </linearGradient>
+  </defs>
+  <!-- outer skin -->
+  <circle cx="110" cy="110" r="102" fill="url(#citSkin)"/>
+  <!-- white pith -->
+  <circle cx="110" cy="110" r="93" fill="#f6f4dd"/>
+  <!-- rind ring -->
+  <circle cx="110" cy="110" r="86" fill="url(#citRind)"/>
+  <!-- flesh -->
+  <circle cx="110" cy="110" r="79" fill="url(#citFlesh)"/>
+  <!-- segments -->
+  <g fill="#f4ef9f" stroke="#eef2cf" stroke-width="4" stroke-linejoin="round">
+    <path d="M110 110 L110 33 A77 77 0 0 1 158 53 Z"/>
+    <path d="M110 110 L158 53 A77 77 0 0 1 187 110 Z"/>
+    <path d="M110 110 L187 110 A77 77 0 0 1 158 167 Z"/>
+    <path d="M110 110 L158 167 A77 77 0 0 1 110 187 Z"/>
+    <path d="M110 110 L110 187 A77 77 0 0 1 62 167 Z"/>
+    <path d="M110 110 L62 167 A77 77 0 0 1 33 110 Z"/>
+    <path d="M110 110 L33 110 A77 77 0 0 1 62 53 Z"/>
+    <path d="M110 110 L62 53 A77 77 0 0 1 110 33 Z"/>
+  </g>
+  <!-- juice vesicles hint -->
+  <g fill="#e6e07d" opacity="0.75">
+    <ellipse cx="110" cy="66" rx="7" ry="14"/><ellipse cx="146" cy="90" rx="13" ry="7"/>
+    <ellipse cx="134" cy="140" rx="9" ry="12"/><ellipse cx="86" cy="140" rx="9" ry="12"/>
+    <ellipse cx="72" cy="90" rx="13" ry="7"/><ellipse cx="110" cy="152" rx="7" ry="12"/>
+  </g>
+  <!-- core -->
+  <circle cx="110" cy="110" r="10" fill="#faf7d8"/>
+  <!-- glossy highlight -->
+  <path d="M60 52 A74 74 0 0 1 128 36 A74 74 0 0 0 60 52 Z" fill="#ffffff" opacity="0.55"/>
+</svg>

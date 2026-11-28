@@ -1,0 +1,36 @@
+<!-- IMG: Amber stone (explosion ingredient "Amber") — AI-generated WebP/PNG can replace this file at the same path -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Amber stone">
+  <defs>
+    <radialGradient id="ambCore" cx="0.4" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#ffe6a8"/><stop offset="0.45" stop-color="#f5b44e"/><stop offset="1" stop-color="#c97b1e"/>
+    </radialGradient>
+    <linearGradient id="ambFacet1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd98c" stop-opacity="0.95"/><stop offset="1" stop-color="#e08f2a" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="ambFacet2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8c666" stop-opacity="0.9"/><stop offset="1" stop-color="#b96c17" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="ambGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffcf6b" stop-opacity="0.55"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- outer glow -->
+  <circle cx="100" cy="100" r="96" fill="url(#ambGlow)"/>
+  <!-- stone body: irregular resin nugget -->
+  <path d="M100 18 C 140 16 176 44 182 84 C 188 126 164 168 124 180 C 84 192 40 174 24 136 C 8 98 22 50 58 30 C 72 22 86 19 100 18 Z"
+        fill="url(#ambCore)"/>
+  <!-- facets -->
+  <path d="M100 18 C 140 16 176 44 182 84 L118 96 L74 60 Z" fill="url(#ambFacet1)" opacity="0.75"/>
+  <path d="M24 136 C 8 98 22 50 58 30 L74 60 L48 122 Z" fill="url(#ambFacet2)" opacity="0.7"/>
+  <path d="M118 96 L182 84 C 188 126 164 168 124 180 L96 140 Z" fill="#d98b25" opacity="0.55"/>
+  <path d="M48 122 L96 140 L124 180 C 84 192 40 174 24 136 Z" fill="#eaa43c" opacity="0.5"/>
+  <!-- inner inclusions -->
+  <g fill="#8a4e10" opacity="0.45">
+    <ellipse cx="86" cy="88" rx="14" ry="8" transform="rotate(-24 86 88)"/>
+    <ellipse cx="132" cy="126" rx="10" ry="6" transform="rotate(30 132 126)"/>
+    <circle cx="70" cy="128" r="5"/>
+  </g>
+  <!-- glossy highlight -->
+  <path d="M64 36 C 88 26 118 26 140 34 C 116 34 88 42 70 54 Z" fill="#fff5da" opacity="0.85"/>
+  <circle cx="150" cy="62" r="7" fill="#fff3d4" opacity="0.7"/>
+</svg>

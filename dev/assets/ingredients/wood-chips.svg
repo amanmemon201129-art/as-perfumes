@@ -1,0 +1,35 @@
+<!-- IMG: Wood chips (explosion ingredient "Sandalwood") — AI-generated WebP/PNG can replace this file at the same path -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200" role="img" aria-label="Wood chips">
+  <defs>
+    <linearGradient id="woodA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9764a"/><stop offset="0.55" stop-color="#8a5a35"/><stop offset="1" stop-color="#6d4527"/>
+    </linearGradient>
+    <linearGradient id="woodB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c08b58"/><stop offset="1" stop-color="#7d5230"/>
+    </linearGradient>
+    <linearGradient id="woodC" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#95643c"/><stop offset="1" stop-color="#b17f4f"/>
+    </linearGradient>
+  </defs>
+  <!-- back chip -->
+  <path d="M52 34 L196 20 L214 62 L166 92 L58 84 Z" fill="url(#woodB)" transform="rotate(6 130 56)"/>
+  <!-- main chip -->
+  <path d="M24 96 L150 74 L206 118 L150 168 L36 156 Z" fill="url(#woodA)"/>
+  <!-- front chip -->
+  <path d="M96 128 L214 118 L226 156 L160 188 L92 174 Z" fill="url(#woodC)" transform="rotate(-5 160 154)"/>
+  <!-- wood grain -->
+  <g fill="none" stroke="#5f3d22" stroke-width="2.4" stroke-linecap="round" opacity="0.55">
+    <path d="M40 112 C 84 100 132 94 186 108"/>
+    <path d="M42 128 C 88 118 138 114 192 128"/>
+    <path d="M48 144 C 92 136 140 134 184 146"/>
+    <path d="M66 48 C 106 40 150 38 190 46"/>
+    <path d="M110 150 C 146 144 184 142 214 148"/>
+  </g>
+  <!-- pale inner flesh -->
+  <path d="M150 74 L206 118 L188 130 L138 92 Z" fill="#d8ab7c" opacity="0.85"/>
+  <!-- soft highlights -->
+  <g fill="#e8c79c" opacity="0.6">
+    <path d="M30 100 L120 84 L128 94 L34 112 Z"/>
+    <path d="M104 134 L196 126 L200 134 L108 142 Z"/>
+  </g>
+</svg>

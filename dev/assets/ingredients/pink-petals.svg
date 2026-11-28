@@ -1,0 +1,35 @@
+<!-- IMG: Pink petals (explosion ingredient "Rose Petals") — AI-generated WebP/PNG can replace this file at the same path -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" role="img" aria-label="Pink petals">
+  <defs>
+    <radialGradient id="petal1" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#ffe9f1"/><stop offset="0.5" stop-color="#f6c6d8"/><stop offset="1" stop-color="#e8a8c4"/>
+    </radialGradient>
+    <radialGradient id="petal2" cx="0.6" cy="0.35" r="0.9">
+      <stop offset="0" stop-color="#fff2f7"/><stop offset="0.55" stop-color="#efbfd4"/><stop offset="1" stop-color="#d996b7"/>
+    </radialGradient>
+    <radialGradient id="petal3" cx="0.4" cy="0.6" r="0.9">
+      <stop offset="0" stop-color="#fdeef5"/><stop offset="1" stop-color="#e3a9c6"/>
+    </radialGradient>
+  </defs>
+  <!-- back petal -->
+  <path d="M150 34 C 186 44 206 78 196 112 C 186 144 154 156 128 142 C 104 130 96 100 110 74 C 120 55 134 42 150 34 Z"
+        fill="url(#petal2)" transform="rotate(14 150 90)" opacity="0.95"/>
+  <!-- left petal -->
+  <path d="M64 40 C 34 56 22 92 38 122 C 54 150 92 156 116 136 C 138 118 140 84 124 60 C 112 43 88 32 64 40 Z"
+        fill="url(#petal1)" transform="rotate(-12 80 90)"/>
+  <!-- front petal -->
+  <path d="M96 96 C 74 118 74 154 98 172 C 122 190 158 184 174 160 C 188 138 182 108 160 94 C 140 82 114 80 96 96 Z"
+        fill="url(#petal3)" transform="rotate(6 130 136)"/>
+  <!-- petal veins -->
+  <g fill="none" stroke="#d78fb4" stroke-width="1.6" opacity="0.5" stroke-linecap="round">
+    <path d="M76 62 C 92 84 100 108 102 132"/>
+    <path d="M146 56 C 154 82 154 108 148 132"/>
+    <path d="M120 124 C 134 140 150 152 166 158"/>
+  </g>
+  <!-- soft sheen -->
+  <g fill="#ffffff" opacity="0.45">
+    <ellipse cx="74" cy="66" rx="12" ry="7" transform="rotate(-30 74 66)"/>
+    <ellipse cx="140" cy="60" rx="10" ry="6" transform="rotate(20 140 60)"/>
+    <ellipse cx="124" cy="122" rx="9" ry="5" transform="rotate(-10 124 122)"/>
+  </g>
+</svg>
