@@ -11,9 +11,9 @@
 <meta property="og:title" content="AS Perfumes — Elegance in every spray.">
 <meta property="og:description" content="Luxury fragrances by AS Perfumes. Explore the collection: Lavender, Office For Men, 9 PM, Fogg Classic.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- SITE URL -->
+<!-- SITE URL (optional): no domain is required to open this file. Set your REAL hosted domain once live.
 <link rel="canonical" href="https://as-perfumes.pntr.dev/dev">
-<meta property="og:url" content="https://as-perfumes.pntr.dev/dev">
+<meta property="og:url" content="https://as-perfumes.pntr.dev/dev"> -->
 <meta property="og:image" content="https://as-perfumes.pntr.dev/dev/assets/bottles/lavender.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0D'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23C9A24B' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E">
 
@@ -341,7 +341,7 @@ body.menu-open .mobile-menu a:nth-child(6){transition-delay:.42s}
   display:grid;place-items:center;overflow:hidden;
 }
 .card-media img{
-  max-height:100%;width:auto;max-width:100%;object-fit:contain;
+  max-height:100%;width:auto;max-width:100%;height:auto;object-fit:contain;
   filter:drop-shadow(0 26px 30px rgba(0,0,0,.65));
   transition:transform .7s var(--ease-lux);will-change:transform;
 }
@@ -642,8 +642,8 @@ html.no-js .reveal,html.reduced .reveal{opacity:1;transform:none}
   transform:scale(0);transition:transform .35s var(--ease-lux);pointer-events:none;
 }
 .cart-count.show{transform:scale(1)}
-.cart-overlay{position:fixed;inset:0;z-index:70;background:rgba(4,4,5,.55);backdrop-filter:blur(3px);opacity:0;transition:opacity .4s}
-.cart-overlay.open{opacity:1}
+.cart-overlay{position:fixed;inset:0;z-index:70;background:rgba(4,4,5,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.cart-overlay.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .4s}
 .cart-drawer{
   position:fixed;top:0;right:0;bottom:0;z-index:75;width:min(420px,92vw);
   background:linear-gradient(180deg,#121216,#0b0b0d);border-left:1px solid var(--gold-line);
@@ -1741,12 +1741,12 @@ html.no-js .reveal,html.reduced .reveal{opacity:1;transform:none}
 
     function openCart() {
       cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden', 'false');
-      cartOverlay.classList.add('open'); cartOverlay.hidden = false;
+      cartOverlay.classList.add('open');
       if (lenis) lenis.stop(); document.body.style.overflow = 'hidden';
     }
     function closeCart() {
       cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden', 'true');
-      cartOverlay.classList.remove('open'); setTimeout(function () { cartOverlay.hidden = true; }, 400);
+      cartOverlay.classList.remove('open');
       if (lenis) lenis.start(); document.body.style.overflow = '';
     }
 
