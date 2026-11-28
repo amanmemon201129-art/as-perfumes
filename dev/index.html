@@ -338,10 +338,11 @@ body.menu-open .mobile-menu a:nth-child(6){transition-delay:.42s}
 .card:hover .card-shimmer{transform:translateX(330%) skewX(-18deg)}
 .card-media{
   position:relative;width:100%;height:clamp(210px,24vh,270px);
-  display:grid;place-items:center;overflow:hidden;
+  overflow:hidden;                 /* image can never spill / cover price */
 }
 .card-media img{
-  max-height:100%;width:auto;max-width:100%;height:auto;object-fit:contain;
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  max-width:100%;max-height:100%;object-fit:contain;
   filter:drop-shadow(0 26px 30px rgba(0,0,0,.65));
   transition:transform .7s var(--ease-lux);will-change:transform;
 }
